@@ -17,10 +17,11 @@ import Mathlib.Tactic.Ring
 /-!
 # Codebooks and equal bins for one stock
 
-`exists_code` is the coding step of Section 7 of the written proof. For a cost `c ≥ 0`, an information rate `R`
-between `0` and `r_c` and all large block lengths `b` it numbers the `2 ^ b` tick paths of a block
-by pairs `(w, u)`. A trader who knows only `w` before the block has a strategy whose average profit
-over all paths is at least `b (W_c(R) - ε)`. The index `w` has at most `b (R + ε)` bits.
+`exists_code` is the coding step of Section 7 of the written proof. Fix a cost `c ≥ 0`, an
+information rate `R` with `0 < R < r_c` and a tolerance `ε > 0`. For every sufficiently large block
+length `b` it numbers the `2 ^ b` tick paths of a block by pairs `(w, u)`. A trader who knows only
+`w` before the block has a causal strategy whose average profit over all paths is at least
+`b (W_c(R) - ε)`. The index `w` has at most `b (R + ε)` bits.
 -/
 
 @[expose] public section

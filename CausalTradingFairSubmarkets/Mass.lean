@@ -15,9 +15,10 @@ import Mathlib.Tactic.Ring
 /-!
 # The weight of good strategies
 
-For `c ≥ 0`, `β > 0` and all large horizons `T`, for all but a small fraction of the tick paths the optimal mixture gives the strategies with profit at least `T (ψ'(β) - ε)` a
-weight of at least `exp (-T (β ψ'(β) - ψ(β) + ε))`. The proof compares the exponential moments at
-`β` and at two nearby parameters.
+Fix `c ≥ 0`, `β > 0`, `ε > 0` and `δ > 0`, and write `ψ` for `ψ_c`. At every sufficiently large
+horizon `T` some mixture of strategies gives, for all but at most a fraction `δ` of the tick paths,
+a weight of at least `exp (-T (β ψ'(β) - ψ(β) + ε))` to the strategies with profit at least
+`T (ψ'(β) - ε)`. The proof compares the exponential moments at `β` and at two nearby parameters.
 -/
 
 @[expose] public section

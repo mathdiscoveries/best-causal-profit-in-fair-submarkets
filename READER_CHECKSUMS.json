@@ -11,42 +11,705 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "CausalTradingFairSubmarkets/Blocks.lean",
+      "source_sha256": "4e4cfe46a7b4696a93acea28df0b9876ae8bb3ac820354f2c0cfd2b3210f5c3a",
+      "source_lines": 114,
+      "reader_sha256": "4e4cfe46a7b4696a93acea28df0b9876ae8bb3ac820354f2c0cfd2b3210f5c3a",
+      "reader_lines": 114,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "6173da6713b5303e5476382d06a9262cc23088a42feba4da6dd83aeb575377dc",
+      "dossier_code_sha256": "9a6507ade54b3e9c69e64fbfe8288045cfc8c0176711beb4f0aa245442e2bce3",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CausalTradingFairSubmarkets/Breakpoints.lean",
+      "source_sha256": "adba65f4c9f77f173b1904f93222d625b90405e7ceab195cbef8ed527e459844",
+      "source_lines": 318,
+      "reader_sha256": "adba65f4c9f77f173b1904f93222d625b90405e7ceab195cbef8ed527e459844",
+      "reader_lines": 318,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "59bddf76816cea509320de8cc6d0410a349774754d8046721165f0c76ffbd1a1",
+      "dossier_code_sha256": "33311652bb9dccb132c290b95552edf8cf2df8c295454cbc5b5813f9da058d09",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CausalTradingFairSubmarkets/Code.lean",
+      "source_sha256": "bd823374d1ca8269d7e09baab1c924a86d1f3d1bc1ff244177759e80ba1b5e1f",
+      "source_lines": 211,
+      "reader_sha256": "bd823374d1ca8269d7e09baab1c924a86d1f3d1bc1ff244177759e80ba1b5e1f",
+      "reader_lines": 211,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "dca74d6cec237514d9f135b97f1a6660ea5d796b1602fdf9c6aec41f34a4bcd3",
+      "dossier_code_sha256": "33433ac8f7ab9311a71b317a0eaf2595227c878382e378a9b1e4b4ba0b2441bd",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CausalTradingFairSubmarkets/Defs.lean",
+      "source_sha256": "4f6e8f234913b6ab478ca22e13123dcce971859414372f49c9334670d4c45719",
+      "source_lines": 162,
+      "reader_sha256": "4f6e8f234913b6ab478ca22e13123dcce971859414372f49c9334670d4c45719",
+      "reader_lines": 162,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "25bd5e646362b917c6109987706466867ddb405aaa4eaad92c03d9019668db11",
+      "dossier_code_sha256": "cab49e3ae67b4ede4165a2cb253efce0bfdf3479f904a79f5d5a4c0a8ead7a4d",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "mod_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CausalTradingFairSubmarkets/Gap.lean",
+      "source_sha256": "f7eeb0366b564bc72c5cdd22ecb731d4f04a9745e1875cf68cf8e4db796a99f7",
+      "source_lines": 291,
+      "reader_sha256": "f7eeb0366b564bc72c5cdd22ecb731d4f04a9745e1875cf68cf8e4db796a99f7",
+      "reader_lines": 291,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c36150e9d710e3332783d85e41eff242c731292ada35119dc6f81ab7a47ec0ee",
+      "dossier_code_sha256": "69b9db9d5ca7afc988e402a47ec4916b0ff355e55b566925b734e82aa134bf9d",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CausalTradingFairSubmarkets/Market.lean",
+      "source_sha256": "40275fdeaf84c3b8d9056ce6585e9ae13cfbbe70f861a16a9efee300d16898bc",
+      "source_lines": 312,
+      "reader_sha256": "40275fdeaf84c3b8d9056ce6585e9ae13cfbbe70f861a16a9efee300d16898bc",
+      "reader_lines": 312,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e9c54e702d44d6b11699e2707934224a53bb675aee80ec0756828f61638227bc",
+      "dossier_code_sha256": "a0ccd17b2fc6c702bc9c2316ae9e8183ec1000183d7db1b3e556201cf2e3bbb8",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "mod_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "mod_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "mod_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CausalTradingFairSubmarkets/Mass.lean",
+      "source_sha256": "c7ee89dff977a74bb3faeb1fe618840c8dc621e226ef5f3be59341a0c23b7a86",
+      "source_lines": 245,
+      "reader_sha256": "c7ee89dff977a74bb3faeb1fe618840c8dc621e226ef5f3be59341a0c23b7a86",
+      "reader_lines": 245,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "9813f5c3ebe91d70556b8e6f7508283b901041da6b4b06b58d98f95eb92fcf7c",
+      "dossier_code_sha256": "613d01a9f8aae50619088f89af74825f1e1c2fc50be194aaf120cb1e3034aba9",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CausalTradingFairSubmarkets/Typical.lean",
+      "source_sha256": "5fe37a27fbf9f6ea9373e94f5e4c71ddfce85b142f1d42c49372b076d6994674",
+      "source_lines": 238,
+      "reader_sha256": "5fe37a27fbf9f6ea9373e94f5e4c71ddfce85b142f1d42c49372b076d6994674",
+      "reader_lines": 238,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "23d848808e9247972d5f1448487163171135d4af589855b87cf95de086965132",
+      "dossier_code_sha256": "a59038853f7bdeb075dc2a9e599cc99b5118bfab182d8870854514233735d290",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CausalTradingFairSubmarkets/Value.lean",
+      "source_sha256": "cf1a30886701e88cda0a4cc0df68383e69bd024f63076e5b5ecb5d55909d882c",
+      "source_lines": 217,
+      "reader_sha256": "cf1a30886701e88cda0a4cc0df68383e69bd024f63076e5b5ecb5d55909d882c",
+      "reader_lines": 217,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "402f011cfcb228c17f1a07e5b8e9a03c21798730b6e19d7797332f51309c54fb",
+      "dossier_code_sha256": "bd47efc865f0371091028f61f32f7fb75e09e30a46424a9bf2ea50307795d4b8",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "CausalTradingFairSubmarkets/fidelity-packet-record.json",
-      "source_sha256": "0d6ccf1007b84447ff97d924aebab19f90667cb986215a01ef3ed0ec6e7d6c55",
+      "source_sha256": "039c9418c8b3ecce9991d381113970f78d84cc062ef469ff0f93f0bc9509c184",
       "source_lines": 319,
-      "reader_sha256": "fd2b696bee80f6baa3e095a0990dcd6a77d1bfa6f498340ccd93cdae2ecaf99c",
+      "reader_sha256": "1bfb28ae75be60473978a5902ef17df84a2f7cf4f7aa0e6dd130c2d395f21e0d",
       "reader_lines": 314,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "CausalTradingFairSubmarkets/fidelity.json",
-      "source_sha256": "13aeb8de1f6e662aeb44c7ee3dbe337f916fda096c03b479692bdec0c87e70ac",
-      "source_lines": 746,
-      "reader_sha256": "e298f3ac30d21cfff0bfae1582c56156c7c2830fb401a3d1a2a1b598f62ab86a",
-      "reader_lines": 718,
+      "source_sha256": "8b14d3b8917b2873a65bd109b28e5ebcb76bf5bab7550a7cfd85dc09e5f65b42",
+      "source_lines": 738,
+      "reader_sha256": "4af8b1c93a093bea5c537f43908637256afe123a7e9580f2cfbcae66b9dcfaf9",
+      "reader_lines": 719,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "CausalTradingFairSubmarkets/receipt.json",
-      "source_sha256": "a96cbbc68c60ff57b98bb0a9fec57e191ca2f97c8b8e17358bb49f11945a9ab4",
-      "source_lines": 5951,
-      "reader_sha256": "dceb6b180cc561f1414a4207590c76bd323a0f878765ab1c2e04adee99d3a717",
-      "reader_lines": 5488,
+      "source_sha256": "7f47b3e7ce62d225085643cfe96876c4096cc3ab93dbb8294feadd7064b12bc1",
+      "source_lines": 5975,
+      "reader_sha256": "ab3ff177458cd4fa2020bf37b6c4d35a178c32c2a9d76233b19755fd45cef1f6",
+      "reader_lines": 5489,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "6e4768652941a550269802e9fc01f7627235e61d45ff42555659d2336106c9f7",
+      "source_sha256": "5965aeb6c49833bc2fa060cb521b87fc0af328a9b0f5853eef12e1d731ba8e51",
       "source_lines": 111,
-      "reader_sha256": "0983542362a8e1478afd03aeda710775cb6c453469a7d62b5a6053324e9039a8",
+      "reader_sha256": "8b128f19ca141ee5f6d5b8b80a3f8771d2cd9d0d4b2dc4f472f7d609f5e16279",
       "reader_lines": 113,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "eac74fcc452e60a9f6c14fbcfc93cc2e295645be41c8aa422f36d506ee9a42ce",
+      "source_sha256": "68862bb8da2182bd0240e822569738f2f9e160cb3c172c83415c6b700d078a24",
       "source_lines": 234,
-      "reader_sha256": "1a84a23f14abe124351b11f5f816e3a9851c74ccc490303e6339fca504bf8020",
+      "reader_sha256": "2fcb82987ed080e589de68891890fa900deaa241529c7e7c72d4b7c8d51e70b5",
       "reader_lines": 234,
       "summary": "standalone reader metadata export"
     },

@@ -22,8 +22,9 @@ or an open problem.
 
 - The number of stocks, the family `K` and the costs are fixed while the horizon `T` grows.
 - The upper bounds in `fair_submarkets_synthesis`, `profit_bound`, `profit_bound_equal_costs` and
-  `value_limit` hold at every horizon `T ≥ 1`. The matching lower bounds are limits as `T → ∞`, and
-  the theorems give no rate of convergence.
+  `value_limit` hold at every horizon `T ≥ 1`. For the best value over fair laws and traders, in
+  `fair_submarkets_synthesis` and `value_limit`, the bounds are sharp in the limit as `T → ∞`. The
+  theorems give no rate of convergence.
 - The best value is over fair laws and traders together. A particular fair law can offer less. Under
   independent fair coins, for example, the deficit is `0`, and `profit_bound` with `W_c(0) = 0` leaves
   no trader a positive expected profit.

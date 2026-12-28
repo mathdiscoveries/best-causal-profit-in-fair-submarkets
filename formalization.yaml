@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25701982"
     relationship: formalizes
     author_endorsement: participated
-    note: "The original statement and written proof that the Lean work formalizes. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/best-causal-profit-in-fair-submarkets."
+    note: "Our companion paper, whose results the library formalizes. In particular, value_limit formalizes Part B, and fair_submarkets_synthesis gives its case of equal costs and all sets of k stocks. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/best-causal-profit-in-fair-submarkets."
   - title: "On the Feed-Forward Rate-Distortion Function for Stationary and Ergodic Sources"
     authors: ["Yonglong Li", "Vincent Y. F. Tan"]
     id: "https://doi.org/10.1109/ISIT45174.2021.9517875"
@@ -63,7 +63,7 @@ sources:
     location: "https://doi.org/10.1109/TIT.2007.896887"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "General theory of source coding when the decoder knows the past source samples. Its rate-distortion formula implies the upper bounds named in the entry before, which are proved again in Lean. The article was not opened; the formula is taken from its restatement as Theorem 1 of arXiv:cs/0702009."
+    note: "General theory of source coding when the decoder knows the past source samples. Its feed-forward rate-distortion formula implies upper bounds of the same form as those in profit_bound, profit_bound_equal_costs and the upper-bound part of value_limit, which are proved again in Lean with the explicit curve. The article was not opened; the formula is taken from its restatement as Theorem 1 of arXiv:cs/0702009."
   - title: "On Computing the Feedback Capacity of Channels and the Feed-Forward Rate-Distortion Function of Sources"
     authors: ["Ramji Venkataramanan", "S. Sandeep Pradhan"]
     id: "https://doi.org/10.1109/TCOMM.2010.07.090115"

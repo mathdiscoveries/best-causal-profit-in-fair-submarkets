@@ -23,8 +23,9 @@ The costs are nonnegative in every bound on profits, values and gaps.
   homomorphism of finite groups carries it to the uniform law. Fair laws are built with it.
 * `rowsUniform_of_isFair`: if the family covers all stocks, every row of a fair law is uniform.
 * `deficit_nonneg` and `deficit_le`: the entropy deficit lies between `0` and `n * T`.
-* `valueSet_bddAbove`, `valueSet_nonempty`, `maxProfitSet_bddAbove`: the suprema in `Defs.lean`
-  are over nonempty sets bounded above.
+* `valueSet_bddAbove`, `valueSet_nonempty`: the set that defines `value` is bounded above and
+  contains `0`.
+* `maxProfitSet_bddAbove`: the set that defines `maxProfit` is bounded above.
 * `regret_nonneg`: the gap to hindsight is nonnegative.
 -/
 

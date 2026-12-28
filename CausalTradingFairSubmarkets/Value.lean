@@ -86,8 +86,10 @@ theorem expect_profit_le {n T : ℕ} (hT : 1 ≤ T) {c : Fin n → ℝ} (hc : �
   rw [← Finset.mul_sum] at h5
   exact h5.trans (mul_le_mul_of_nonneg_left h4 hT0.le)
 
-/-- Shrinking a vector of information rates, as in the first paragraph of Section 7 of the written
-proof. The new rates are positive and below the thresholds. -/
+/-- Moving a vector of information rates into the open region of `exists_good_market`. This takes
+the place of the shrinking in the first paragraph of Section 7 of the written proof. For a budget
+`B ≥ 1`, the new rates are positive and strictly below the thresholds, their sum is strictly below
+`B`, and the total curve value falls by at most `ε`. -/
 theorem exists_interior {n : ℕ} {c : Fin n → ℝ} (hc : ∀ i, 0 ≤ c i) {R : Fin n → ℝ}
     (hR : ∀ i, 0 ≤ R i) {B : ℝ} (hB : 1 ≤ B) (hsum : ∑ i, R i ≤ B) {ε : ℝ} (hε : 0 < ε) :
     ∃ R' : Fin n → ℝ, (∀ i, R' i ∈ Set.Ioo 0 (threshold (c i))) ∧ ∑ i, R' i < B ∧
@@ -154,7 +156,7 @@ theorem value_ge {n : ℕ} {c : Fin n → ℝ} (hc : ∀ i, 0 ≤ c i) {K : Fins
     ∀ᶠ T : ℕ in atTop, T * (optimum c K - ε) ≤ value c K T := by
   obtain ⟨R, h1, h2, h3⟩ := (optimum_isGreatest hc K).1
   rcases (maxSize_le K).eq_or_lt with hκ | hκ
-  · -- one member contains all stocks
+  · -- the information budget `n - κ` is zero
     have h0 : ∀ i, R i = 0 := by
       rw [hκ, sub_self] at h2
       have h4 := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => (h1 i).1).1

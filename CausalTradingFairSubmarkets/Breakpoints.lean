@@ -191,7 +191,7 @@ theorem exists_root {c : ℝ} (hc : 0 < c) {j : ℕ} (hj : 1 < (j : ℝ) - 2 * c
   have ha0 : 0 < a := by linarith
   have hcont : ContinuousOn (logRatio c j) (Set.Ioi 0) := fun β hβ =>
     (hasDerivAt_logRatio (by linarith) hj0 hβ).continuousAt.continuousWithinAt
-  -- a point with a negative value
+  -- a point with a nonpositive value
   obtain ⟨x, hx, hx1⟩ : ∃ x : ℝ, 0 < x ∧ logRatio c j x ≤ 0 := by
     have h1 : Tendsto (fun β : ℝ => a * Real.cosh (β * a)) (𝓝 0) (𝓝 (a * Real.cosh (0 * a))) :=
       (Continuous.tendsto (by fun_prop) 0)

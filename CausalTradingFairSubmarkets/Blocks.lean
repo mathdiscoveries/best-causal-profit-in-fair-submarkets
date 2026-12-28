@@ -15,9 +15,10 @@ import Mathlib.Tactic.Ring
 /-!
 # Playing block by block
 
-The profit in one stock is superadditive in the position path, because the cost is subadditive.
-So a trader who plays separate strategies in separate blocks earns at least the sum of the block
-profits. This is the remark on joining pieces in Sections 3 and 7 of the written proof.
+For a cost `c ≥ 0` the profit in one stock is superadditive in the position path, because the
+trading cost is subadditive. So a trader who plays separate strategies in separate blocks earns at
+least the sum of the block profits. This is the remark on joining pieces in Sections 3 and 7 of the
+written proof.
 -/
 
 @[expose] public section

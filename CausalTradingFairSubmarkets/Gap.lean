@@ -158,7 +158,7 @@ theorem deficit_ge_of_regret {n : ℕ} {c : Fin n → ℝ} (hc : ∀ i, 0 ≤ c 
   have hnδ : n * δ' ≤ δ := by
     rw [hδ', mul_div_assoc', div_le_iff₀ (by positivity)]
     nlinarith
-  -- a uniform loss below the thresholds
+  -- a uniform loss for rates more than `δ'` below the thresholds
   have hloss : ∀ i, ∃ η : ℝ, 0 < η ∧ ∀ R : ℝ, 0 ≤ R → R < threshold (c i) - δ' →
       curve (c i) R ≤ hindsightLevel (c i) - η := by
     intro i

@@ -33,7 +33,8 @@ namespace CausalTradingFairSubmarkets
 noncomputable def drift (c β : ℝ) {T : ℕ} (x : Fin T → ℤˣ) : ℝ :=
   gainSum c β (maxDepth c β) 0 (extend x) T
 
-/-- The centred sum of the constants after `m` ticks. -/
+/-- The sum of the constants of the cycles after `m` ticks plus the potential `potV` at the depth
+reached then, centred by adding `m * psi c β`. -/
 noncomputable def centred (c β : ℝ) {T : ℕ} (m : ℕ) (x : Fin T → ℤˣ) : ℝ :=
   gainSum c β (maxDepth c β) 0 (extend x) m +
     potV c β (maxDepth c β) (stateAt (maxDepth c β) 0 (extend x) m).2 + m * psi c β

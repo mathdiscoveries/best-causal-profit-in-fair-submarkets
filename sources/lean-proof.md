@@ -51,7 +51,7 @@ File names refer to the folder `CausalTradingFairSubmarkets`. Throughout, `c ≥
 
 | Written step | Status | Lean |
 |---|---|---|
-| Strategies for one stock | proved | Definition `IsStrategy` (`Strategy.lean`), with positions in `[-1, 1]` |
+| Strategies for one stock | replaced | Definition `IsStrategy` (`Strategy.lean`), with real positions in `[-1, 1]`, so the strategies do not form a finite set. The strategies `mixStrategy` of the optimal market have positions `1` and `-1` and are indexed by an initial sign and two coins for every tick, a finite set at each horizon |
 | Claim 1: `\|τ\| < 1` | replaced | The number `τ` is not introduced. `nu` is defined through the slopes of the affine functions `G_1` and `G_{-1}`, and `nu_mem` (`Mixture.lean`) proves `0 < ν < 1` |
 | Claim 1: `ν ≤ (1 - ν) e^{βδ}` | replaced | `nu_le_top` proves the consequence that the process needs, `ν ≤ (1 - ν) G_{-1}(M)`, which is `ν ≤ p_D` |
 | Claim 2 | proved | `mix_eq_one`: `ν G_1(d) + (1 - ν) G_{-1}(d) = 1` for every real `d`. With `potG_bot` and `potG_top` (`Potential.lean`), the depths `-1` and `M` give Claim 2 |
@@ -87,7 +87,7 @@ File names refer to the folder `CausalTradingFairSubmarkets`. Throughout, `c ≥
 | Written step | Status | Lean |
 |---|---|---|
 | The case `κ = n` | proved | First case in the proof of `value_ge` (`Value.lean`) |
-| Shrinking an optimal vector | proved | `exists_interior` (`Value.lean`). The new rates lie strictly between `0` and `r_{c_i}` |
+| Shrinking an optimal vector | replaced | `exists_interior` (`Value.lean`), for a budget of at least `1`, which `n - κ` is when `κ < n`. It caps every rate at `r_{c_i}` and mixes the result with a positive vector, so a rate `0` goes up. The new rates lie strictly between `0` and `r_{c_i}`, their sum is strictly below the budget, and the total `∑ W_{c_i}(R_i)` falls by at most `ε`, for any given `ε > 0` |
 | (7.1) | replaced | `exists_good_market` (`Achieve.lean`): for a cover `K`, rates `0 < R_i < r_{c_i}` with `∑ R_i < n - κ` and `ε > 0`, at every large horizon `T` some `K`-fair law and some trader have expected profit at least `T (∑ W_{c_i}(R_i) - ε)`. The written step has `ω_i` and all rates `0 ≤ R_i < 1`. The smaller range is enough, because `exists_interior` moves an optimal vector into it |
 | Codebooks by Shannon's theorem | replaced | `typical_gain`, `typical_moment` (`Typical.lean`), `exists_tilt`, `good_weight` (`Mass.lean`) and `exists_cover` (`Cover.lean`). Let `0 < R < r_c`, and let `β > 0` satisfy `R log 2 = β ψ_c'(β) - ψ_c(β)`. For all `ε, δ > 0` and every large `b` there is a mixture of strategies such that, for all but a fraction `δ` of the paths, the strategies with profit at least `b (W_c(R) - ε)` have weight at least `exp (-b (R log 2 + ε))`. A greedy choice of strategies on the whole block of `b` ticks covers most of these paths |
 | Joining strategies does not lower the profit | proved | `sum_stockProfit_le`, `stockProfit_place` (`Blocks.lean`), used for the blocks of the market |
@@ -96,7 +96,7 @@ File names refer to the folder `CausalTradingFairSubmarkets`. Throughout, `c ≥
 | The matrix `Q` | proved | `card_badMatrices`, `exists_matrix` (`RandomMatrix.lean`), by counting matrices. `exists_preimage` restates the rank property as solvability |
 | The market | proved | Definitions `ticks` and `market` (`CodedMarket.lean`). The ticks after the last complete block come from one more block that is cut off, where the written proof uses independent fair ticks |
 | `K`-fairness | proved | `codes_surjective`, `isFair_market` (`CodedMarket.lean`), by `uniformOn_map_addHom` |
-| The trader and the bound on `V_T(K)` | proved | `isTrader_trader`, `codeProfit_le`, `expect_trader_ge` (`Trader.lean`) |
+| The trader and the bound on `V_T(K)` | replaced | For a block length `b > 0`, `isTrader_trader` (`Trader.lean`) shows that playing a causal strategy in every complete block after the first, chosen by the index computed from the ticks of the block before, gives a trader. For nonnegative costs, `codeProfit_le` bounds its profit in each stock on every path of the coded market from below by the code profits of the complete blocks after the first. If the rows of the market are uniform, `expect_trader_ge` bounds its expected profit from below by the number of these blocks times the sum of the mean code profits. These lemmas do not mention `V_T(K)`. `exists_good_market` (`Achieve.lean`) combines them with `W_{c_i}(R_i)` in place of `ω_i(R_i)`, for the rates in the row on (7.1), and `value_ge` (`Value.lean`) passes to the value through `le_value` (`Market.lean`) |
 | The limits `T → ∞`, `b → ∞`, `ε → 0` | proved | `exists_good_market`, `value_ge`, `value_limit`. No rate of convergence is given |
 | (7.3): the deficit equals `(N - 1) ∑ a_i` | replaced | `deficit_market_le` (`CodedMarket.lean`): for `T ≥ b` the deficit is at most `n b + ⌊T/b⌋ ∑ a_i`. Only an upper bound is used |
 
@@ -137,7 +137,7 @@ File names refer to the folder `CausalTradingFairSubmarkets`. Throughout, `c ≥
 | The hindsight mean is the same for all `K`-fair laws | proved | `expect_maxProfit`, `hindsight_level` (`Hindsight.lean`), for a cover `K` |
 | The infimum of `G_T / T` and its limit | proved | `sInf_regret`, `hindsight_gap` (`Gap.lean`) |
 | The limit is `≥ 0`, and `0` exactly for `∑ r_{c_i} ≤ n - κ` | proved | `optimum_le_level`, `gap_eq_zero_iff` (`Gap.lean`) |
-| Least dependence, lower bound by limit points | replaced | `deficit_ge_of_regret` (`Gap.lean`): for a cover `K` and a sequence of `K`-fair laws and traders, one for each horizon `T`, with `G_T = o(T)`, and for every `δ > 0`, eventually `D_T / T ≥ ∑ r_{c_i} - δ`. It uses a uniform loss of `W_{c_i}` below `r_{c_i}` in place of limit points |
+| Least dependence, lower bound by limit points | replaced | `deficit_ge_of_regret` (`Gap.lean`): for a cover `K` and a sequence of `K`-fair laws and traders, one for each horizon `T`, with `G_T = o(T)`, and for every `δ > 0`, eventually `D_T / T ≥ ∑ r_{c_i} - δ`. In place of limit points it uses a uniform positive loss of `W_{c_i}(R_i)` against `w_{c_i}` for rates `0 ≤ R_i < r_{c_i} - δ/(n + 1)` |
 | Attainment when `∑ r_{c_i} = n - κ`, and when `∑ r_{c_i} < n - κ` with all `r_{c_i} < 1` | replaced | `exists_near_optimal` (`Gap.lean`) treats all cases at once, with rates just below `r_{c_i}` |
 | Attainment when some `r_{c_i} = 1`, by bins with one path | replaced | Also `exists_near_optimal`. A rate just below `1` is enough, so no separate market is needed |
 | Parameters by stages | replaced | In `least_dependence` (`Gap.lean`) the law and the trader at horizon `T` have error within `1 / (T + 1)` of the infimum. The error is the larger of the loss in profit per tick and `D / T - ∑ r_{c_i}` |

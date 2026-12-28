@@ -64,7 +64,7 @@ def IsCover {n : ℕ} (K : Finset (Finset (Fin n))) : Prop :=
 def allSets (n k : ℕ) : Finset (Finset (Fin n)) :=
   Finset.powersetCard k Finset.univ
 
-/-- The number `κ`: the size of the largest member of the family `K`. -/
+/-- The number `κ`: the size of the largest member of the family `K`, or `0` if `K` is empty. -/
 def maxSize {n : ℕ} (K : Finset (Finset (Fin n))) : ℕ :=
   K.sup Finset.card
 
@@ -124,7 +124,7 @@ noncomputable def regret {n T : ℕ} (c : Fin n → ℝ) (P : PMF (Path n T))
 
 /-! ### The one-stock curve -/
 
-/-- The integer `m = ⌊2 * c⌋ + 1`. -/
+/-- The natural number `m = ⌊2 * c⌋₊ + 1`, which is `⌊2 * c⌋ + 1` for `c ≥ 0`. -/
 noncomputable def baseDepth (c : ℝ) : ℕ :=
   ⌊2 * c⌋₊ + 1
 
@@ -148,12 +148,12 @@ noncomputable def psi (c β : ℝ) : ℝ :=
 noncomputable def curve (c R : ℝ) : ℝ :=
   sInf ((fun β : ℝ => (R * Real.log 2 + psi c β) / β) '' Set.Ioi 0)
 
-/-- The threshold `r_c = h₂(1 / (m + 1)) / m`, where `m = ⌊2c⌋ + 1` and `h₂` is the binary entropy
+/-- The threshold `r_c = h₂(1 / (m + 1)) / m`, where `m = ⌊2c⌋₊ + 1` and `h₂` is the binary entropy
 in bits. -/
 noncomputable def threshold (c : ℝ) : ℝ :=
   Real.binEntropy (1 / ((baseDepth c : ℝ) + 1)) / Real.log 2 / (baseDepth c : ℝ)
 
-/-- The hindsight level `w_c = (2m - 2c) / (m (m + 1))`, where `m = ⌊2c⌋ + 1`. -/
+/-- The hindsight level `w_c = (2m - 2c) / (m (m + 1))`, where `m = ⌊2c⌋₊ + 1`. -/
 noncomputable def hindsightLevel (c : ℝ) : ℝ :=
   (2 * (baseDepth c : ℝ) - 2 * c) / ((baseDepth c : ℝ) * ((baseDepth c : ℝ) + 1))
 

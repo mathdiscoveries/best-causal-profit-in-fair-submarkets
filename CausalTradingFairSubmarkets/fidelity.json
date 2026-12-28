@@ -1,41 +1,40 @@
 {
   "schema_version": 2,
+  "target": "CausalTradingFairSubmarkets",
   "discipline": "econ-finance",
-  "sources_sha256": "d910c51b61db70f288c82dfd270eb5db7fff3fe3f14f4ad69d67b4d458cbe5e2",
-  "verdict": "PASS",
-  "blocking_reds": 0,
+  "sources_sha256": "fc72d9c0c52e7f3078f2255147543b4d401a1496bb16075d066d08e7076dbe77",
   "scope": {
     "axiom_reports": 369,
     "specification_definitions": 27,
     "compared_theorems": 15,
     "supporting": 354,
-    "note": "Verify.lean requests 369 distinct theorem axiom reports, covering 15 compared theorems and 354 supporting theorems. The 27 definition comparisons include 25 named definitions and the generated proof auxiliaries for IsFair and held. Definitions and generated helpers have no separate axiom queries in this list. The claim count covers C1–C15 only."
+    "note": "Verify.lean issues #print axioms for 369 named theorems, comprising the 15 compared statements and 354 supporting theorems including sanity checks. The comparator also checks 27 definitions, comprising the 25 authored specification names and the generated proof helpers for IsFair and held. Definitions and generated helpers lack standalone axiom queries. The receipt lists 112 entries across the wider trusted definition surface."
   },
   "claims": [
     {
       "id": "C1",
       "claim_id": "C1",
       "is_main": true,
-      "informal_statement": "For equal costs and all k-sets, 1 <= k <= n,\n>\n>   V_T(n,k,c) <= n T W_c(1 - k/n) for every T, and lim_{T -> infinity} V_T(n,k,c)/(nT) = W_c(1 - k/n).",
+      "informal_statement": "> For equal costs and all k-sets, 1 <= k <= n,\n>\n>   V_T(n,k,c) <= n T W_c(1 - k/n) for every T, and lim_{T -> infinity} V_T(n,k,c)/(nT) = W_c(1 - k/n).",
       "lean_theorem": "CausalTradingFairSubmarkets.fair_submarkets_synthesis",
       "lean_statement_sha256": "8957ab3fa77efaeb5e6ea296506df4b8c5cbe0bc2b431f721226e6b78ad330fa",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The horizon bound starts at one as in the market definition. The limit divides by nT. The real rate is 1−k/n, including zero at k=n. The additional shape and three-stock clauses are present.",
+      "justification": "With 1 ≤ k ≤ n and a common nonnegative cost, the first two conjuncts bound the joint supremum for each positive horizon and give its limit after division by nT. The rate uses real division and includes k = n. The other conjuncts give concavity, the origin, the closed plateau, the numerical error and the pairwise-fair hindsight limit.",
       "nonvacuous_witness": "CausalTradingFairSubmarkets.fair_submarkets_synthesis_witness"
     },
     {
       "id": "C2",
       "claim_id": "C2",
       "is_main": false,
-      "informal_statement": "Let M = M_c(beta) be the largest integer M >= 0 with\n>\n>   sinh(beta (M - 2c)) <= M sinh(beta).\n>\n> (It exists, and M >= m := floor(2c)+1.) For integers j > 2c put S_j = S_j(beta) = ln( sinh(beta(j-2c)) / (j sinh beta) ), so that S_M <= 0 < S_{M+1}.",
+      "informal_statement": "> Let M = M_c(beta) be the largest integer M >= 0 with\n>\n>   sinh(beta (M - 2c)) <= M sinh(beta).\n>\n> (It exists, and M >= m := floor(2c)+1.) For integers j > 2c put S_j = S_j(beta) = ln( sinh(beta(j-2c)) / (j sinh beta) ), so that S_M <= 0 < S_{M+1}.",
       "lean_theorem": "CausalTradingFairSubmarkets.maxDepth_spec",
       "lean_statement_sha256": "33b56ad8717cef162bf9b5a08ccac7cd11333298d4445802ed215d71067561f6",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "IsGreatest supplies both membership and maximality among naturals. The floor bound and the weak then strict log signs use the same M.",
+      "justification": "For c ≥ 0 and β > 0, IsGreatest gives both membership in the sinh sublevel set and maximality over all naturals. The floor bound and both signs of logRatio follow in the same statement, with equality allowed at M and strict positivity at M+1.",
       "nonvacuous_witness": "CausalTradingFairSubmarkets.maxDepth_spec_witness"
     },
     {
@@ -48,7 +47,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The standing domain is β>0. Both the selected depth and the log-cosh identity hold throughout it.",
+      "justification": "The parameter range is β > 0 as in the curve definition. Both depth one and the natural logarithm of cosh are asserted together for zero cost.",
       "nonvacuous_witness": "CausalTradingFairSubmarkets.psi_zero_cost_witness"
     },
     {
@@ -61,33 +60,33 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "One allocation after fixing the law and trader serves all stocks simultaneously. Only row uniformity is required. The deficit is in bits and the bound has no additive term.",
+      "justification": "For each law with uniform individual histories and each causal trader at T ≥ 1, a single real vector satisfies the closed unit bounds, the sum bound in bits divided by T and every expected net row-profit inequality. Costs may vary by stock. No stronger joint fairness hypothesis enters.",
       "nonvacuous_witness": "CausalTradingFairSubmarkets.profit_bound_witness"
     },
     {
       "id": "C5",
       "claim_id": "C5",
       "is_main": false,
-      "informal_statement": "In particular, if all costs equal c, then\n>\n>   E[Pi(h,X)] <= n T W_c( D/(nT) ).",
+      "informal_statement": "> In particular, if all costs equal c, then\n>\n>   E[Pi(h,X)] <= n T W_c( D/(nT) ).",
       "lean_theorem": "CausalTradingFairSubmarkets.profit_bound_equal_costs",
       "lean_statement_sha256": "95359fdf9fa01347486734ae3b1cfd341c93c47b65136a557109d6b25d7fcb75",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Under the same row and trading assumptions, n and T are positive and the total expectation is bounded using exactly D/(nT).",
+      "justification": "For positive n and T, the formal bound on expected total profit assumes uniform rows and a common nonnegative cost. The argument of the curve is the joint entropy deficit in bits divided by the real product nT.",
       "nonvacuous_witness": "CausalTradingFairSubmarkets.profit_bound_equal_costs_witness"
     },
     {
       "id": "C6",
       "claim_id": "C6",
       "is_main": false,
-      "informal_statement": "Let\n>\n>   V* = max{ sum_i W_{c_i}(R_i) : 0 <= R_i <= 1, sum_i R_i <= n - kappa }.\n>\n> Then V_T(K) <= T V* for every T >= 1, and V_T(K)/T -> V* as T -> infinity. So the limit depends on the family K only through the size of its largest member.",
+      "informal_statement": "> Let\n>\n>   V* = max{ sum_i W_{c_i}(R_i) : 0 <= R_i <= 1, sum_i R_i <= n - kappa }.\n>\n> Then V_T(K) <= T V* for every T >= 1, and V_T(K)/T -> V* as T -> infinity. So the limit depends on the family K only through the size of its largest member.",
       "lean_theorem": "CausalTradingFairSubmarkets.value_limit",
       "lean_statement_sha256": "937092a3dcba74ef419ad67bebdad4a44e47e2f4174b621d82fcad731763483d",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "IsGreatest includes an optimizer. The bound and limit divide out only time. Unfolding optimum leaves maxSize as the only dependence on the family.",
+      "justification": "For any cover and nonnegative costs, IsGreatest proves attainment and optimality among all feasible curve totals. The statement includes the bound at every positive T and convergence after division by T. Unfolding optimum leaves maxSize as the sole dependence on the family in the limit.",
       "nonvacuous_witness": "CausalTradingFairSubmarkets.value_limit_witness"
     },
     {
@@ -100,7 +99,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Convexity and continuous differentiability are on the open positive half-line. Both ends of the rate interval, strict increase through the threshold and equality from it are included.",
+      "justification": "ConvexOn and ContDiffOn of order one hold on the positive axis. Concavity and continuity include both endpoints of the unit interval. The origin, strict increase through the threshold, and the entire closed plateau are explicit. The theorem also puts the threshold in (0,1].",
       "nonvacuous_witness": "CausalTradingFairSubmarkets.curve_shape_witness"
     },
     {
@@ -113,7 +112,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The rate lies strictly inside the increasing region. Existence and evaluation at every positive solution are separate conjuncts. Differentiability follows from curve_shape.",
+      "justification": "For each interior rate the first conjunct produces a positive solution. The second identifies the value with the derivative at every positive solution. Differentiability throughout this domain follows from curve_shape, including at changes of depth.",
       "nonvacuous_witness": "CausalTradingFairSubmarkets.curve_parametric_witness"
     },
     {
@@ -126,7 +125,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The roots are unique among positive parameters. The sequence decreases strictly from index m+1 to zero in the limit. The intervals exclude the left endpoint and include the right, and every depth from m occurs.",
+      "justification": "One sequence provides the unique positive roots from m+1 on for c > 0, strict decrease on that tail and convergence to zero. The interval for j excludes the lower root and includes the upper one. The statement gives both the open range for m and attainment of every depth from m on.",
       "nonvacuous_witness": "CausalTradingFairSubmarkets.maxDepth_breakpoints_witness"
     },
     {
@@ -139,7 +138,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The right-hand filter, real exponent ((5 : ℝ) / 6) and cost-independent square root agree. The estimate is for each fixed cost.",
+      "justification": "For each fixed nonnegative cost, the difference from the stated square root is big O of the real power 5/6 along the right-hand filter at zero. The leading term is independent of cost. The bound need not be uniform in cost.",
       "nonvacuous_witness": "CausalTradingFairSubmarkets.curve_small_information_witness"
     },
     {
@@ -152,20 +151,20 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "IsGreatest maximizes for each full path before taking expectation. A single sequence A works for every fair law at each horizon, with the stated limit after division by T.",
+      "justification": "For a cover and nonnegative costs, IsGreatest gives a maximizing bounded position array for each path. A single function of the horizon gives the expected maximum under every fair law and converges after division by T to the sum of the levels. The definition of regret takes the pathwise difference inside the expectation.",
       "nonvacuous_witness": "CausalTradingFairSubmarkets.hindsight_gap_witness"
     },
     {
       "id": "C12",
       "claim_id": "C12",
       "is_main": false,
-      "informal_statement": "Hence the infimum of G_T/T over K-fair laws and traders tends to\n>\n>   sum_i w_{c_i} - V* >= 0,\n>\n> and this limit is 0 if and only if sum_i r_{c_i} <= n - kappa.",
+      "informal_statement": "> Hence the infimum of G_T/T over K-fair laws and traders tends to\n>\n>   sum_i w_{c_i} - V* >= 0,\n>\n> and this limit is 0 if and only if sum_i r_{c_i} <= n - kappa.",
       "lean_theorem": "CausalTradingFairSubmarkets.hindsight_gap",
       "lean_statement_sha256": "d576dbb8ee3f5d236a396b3cb5cae9a01bf0256f5eec913d3ab821c099f5939b",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The infimum ranges over pairs at each horizon. Nonnegativity and the zero-gap equivalence include equality in the budget.",
+      "justification": "The infimum ranges jointly over fair laws and causal traders at each horizon, with regret divided by T. The theorem gives the limit, its nonnegativity and the equivalence with the weak threshold budget inequality, including equality.",
       "nonvacuous_witness": "CausalTradingFairSubmarkets.hindsight_gap_witness"
     },
     {
@@ -178,7 +177,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "IsLeast gives attainment and minimality over sequences with little-o expected regret. The limsup is of the full-law entropy deficit per tick. No consistency across horizons is imposed.",
+      "justification": "The zero-gap premise is exactly the limit value in hindsight_gap. IsLeast supplies both a sequence attaining the threshold sum and a lower bound on every eligible limsup. Each sequence uses the same laws for the deficit and the little-o regret condition, with a trader for each horizon.",
       "nonvacuous_witness": "CausalTradingFairSubmarkets.least_dependence_witness"
     },
     {
@@ -191,7 +190,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "The four decimal prefixes denote left-closed, right-open intervals of width 0.00001. All three accompanying hindsight levels are rational equalities."
+      "justification": "The four real intervals include the printed lower endpoint and exclude the endpoint one unit in the fifth decimal place above it. The three stated positive-cost hindsight levels are exact equalities. The bounds are proved with rational inequalities and logarithm estimates."
     },
     {
       "id": "C15",
@@ -203,516 +202,518 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "The upper bound is universal at positive horizons. The strict lower bound permits a different pair at each sufficiently large horizon. The hindsight limit quantifies over every fair sequence."
+      "justification": "The upper bound holds for every pairwise-fair law and trader at each positive horizon. Eventual existence places both choices inside the horizon quantifier and gives the strict lower bound using curve_three_quarters. The normalized hindsight limit holds for every sequence of such laws."
     }
   ],
   "domain_model_checks": [
     {
-      "decl": "CausalTradingFairSubmarkets.Path",
+      "decl": "CausalTradingFairSubmarkets.maxProfit",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in the Setting, Market.",
+      "canonical_reference": "Defined by this work. See Part D, Gap to hindsight. The formal definition is maxProfit in “Markets, traders and the one-stock curve”.",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "Every array of n by T signs occurs in the type. The two units of the integers give exactly the two tick values."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.IsFair",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in the Setting, Market.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The pushforward to every listed set assigns equal mass to every joint history over the entire horizon. Dependence outside those projections is allowed."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.RowsUniform",
-      "discipline": "econ-finance",
-      "canonical_reference": "Sheldon Ross, A First Course in Probability, Pearson, chapter 4, for discrete random variables and their distributions. The market definition and Part A apply the uniform law to each row.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Every sign string on a given row has mass 2⁻ᵀ. This leaves the coupling of different rows unrestricted."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.IsCover",
-      "discipline": "econ-finance",
-      "canonical_reference": "Vijay V. Vazirani, Approximation Algorithms, Springer (2001), chapter 2, for set cover. The opening of the Setting specifies the family K.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The family covers each index and has nonempty members as stated. Overlap and unequal sizes are allowed. Representing a family as a finite set loses no constraint on a finite universe."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.allSets",
-      "discipline": "econ-finance",
-      "canonical_reference": "Ronald L. Graham, Donald E. Knuth and Oren Patashnik, Concrete Mathematics, second edition, Addison-Wesley (1994), chapter 5, for k-subsets. The market definition specifies k-fairness.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Taking the cardinality-k powerset of the full index set includes every k-subset and no smaller or larger set."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.maxSize",
-      "discipline": "econ-finance",
-      "canonical_reference": "Claude Berge, Hypergraphs, North-Holland (1989), on the rank of a hypergraph. The opening of the Setting defines κ.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The finite supremum takes the largest member cardinality. A cover of a positive number of stocks has a member. The empty extension at n=0 has size zero."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.expect",
-      "discipline": "econ-finance",
-      "canonical_reference": "Sheldon Ross, A First Course in Probability, Pearson, chapter 4, for discrete random variables and their distributions. The value definition uses expectation under the market law.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "This is the finite sum of the payoff times each path mass. PMF normalization ensures finite weights even when some paths have zero mass."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.deficit",
-      "discipline": "econ-finance",
-      "canonical_reference": "Claude E. Shannon, A Mathematical Theory of Communication, Bell System Technical Journal 27 (1948), §6, for entropy. Defined by this work in Part A as D = nT − H(P) in bits.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Entropy uses the entire array law. Dividing the sum of negative p ln p by ln 2 converts to bits, with zero contribution from zero probabilities."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.held",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in the Setting, Trading.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The guarded index implements the one-based convention for holdings and sets both outside positions to zero."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.stockProfit",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in the Setting, Trading.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The signed tick sum is reduced by the stock cost times all T+1 absolute changes, including entry and liquidation."
+      "notes": "For a fixed tick array x, the real supremum ranges over profits of all position arrays satisfying IsPosition. The choice may depend on the entire x. There is no sign condition on the costs."
     },
     {
       "decl": "CausalTradingFairSubmarkets.profit",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in the Setting, Trading.",
+      "canonical_reference": "Defined by this work. See Setting, Trading. The formal definition is profit in “Markets, traders and the one-stock curve”.",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "Summing stock profits retains the different costs and the positions in every row, with no netting of turnover across stocks."
+      "notes": "The total is the sum over stock indices of stockProfit applied to the corresponding cost, position row and tick history. The cost vector and position array carry no inequalities here."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.stockProfit",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Setting, Trading. The formal definition is stockProfit in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum of position times sign over T ticks is reduced by c times the sum of T+1 absolute changes in held, including entry and exit. Neither the real c nor the real positions are bounded in this formula."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.held",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Setting, Trading. The formal definition is held in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For a natural t, the guard requires 1 ≤ t and t−1 < T before indexing g at the natural predecessor. Otherwise the result is zero, including at t = 0 where subtraction truncates and at t = T+1."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.Path",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Setting, Market. The formal definition is Path in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "An array assigns an integer unit, either −1 or 1, to each stock and time index. Both indices range over finite types, and either dimension can be zero."
     },
     {
       "decl": "CausalTradingFairSubmarkets.IsPosition",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in the Setting, Trading.",
+      "canonical_reference": "Defined by this work. See Setting, Trading. The formal definition is IsPosition in “Markets, traders and the one-stock curve”.",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The pointwise absolute-value bound gives the full real box, including fractional positions. End holdings are supplied by held."
+      "notes": "Every real entry of the position array must have absolute value at most one. Both extreme values are allowed."
     },
     {
-      "decl": "CausalTradingFairSubmarkets.IsTrader",
+      "decl": "CausalTradingFairSubmarkets.expect",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in the Setting, Trading.",
+      "canonical_reference": "Grinstead and Snell, Introduction to Probability, American Mathematical Society, §6.1, Expected Value of Discrete Random Variables. See Setting, Value. The formal definition is expect in “Markets, traders and the one-stock curve”.",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "Every prefix extends to a path. Constancy on equal past prefixes is therefore equivalent to a rule on strictly past data from every stock. The positions must lie in the real box on every path."
+      "notes": "The finite sum weights each real function value by the corresponding mass of P converted to a real number. All paths are included."
     },
     {
-      "decl": "CausalTradingFairSubmarkets.value",
+      "decl": "CausalTradingFairSubmarkets.IsFair",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in the Setting, Value.",
+      "canonical_reference": "Defined by this work. See Setting, Market. The formal definition is IsFair in “Markets, traders and the one-stock curve”.",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The supremum runs jointly over all fair laws and all causal traders for that horizon. A trader can depend on the selected law."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.maxProfit",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in Part D, the hindsight benchmark.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The optimization sees the whole path. It ranges over all admissible position arrays and is attained by hindsight_level."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.regret",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in Part D as G_T.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The expected difference uses the same realized path on both sides. Only the benchmark is optimized after observing the path."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.baseDepth",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in the one-stock curve definition as m.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Natural floor agrees with floor at nonnegative costs. Adding one also applies at integral 2c."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.maxDepth",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in the one-stock curve definition as M_c(β).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The non-strict sinh test includes ties. The greatest eligible nonnegative integer exists by maxDepth_spec."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.logRatio",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in the one-stock curve definition as S_j.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The log is natural and its argument is the stated quotient. For the indices in use, j exceeds 2c and β is positive."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.psi",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in the one-stock curve definition as ψ_c.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The selected adjacent log ratios have denominators M and M+1 respectively, with S at M+1 in the first term."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.curve",
-      "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in the one-stock curve definition as W_c.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The infimum ranges over every positive real β. Multiplying the rate by ln 2 puts the information term in nats. No grid or finite parameter bound is imposed."
-    },
-    {
-      "decl": "CausalTradingFairSubmarkets.threshold",
-      "discipline": "econ-finance",
-      "canonical_reference": "Claude E. Shannon, A Mathematical Theory of Communication, Bell System Technical Journal 27 (1948), §6, for entropy. Defined by this work in the one-stock curve definition as r_c.",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "The binary entropy at 1/(m+1) is converted from nats to bits and divided by m. The threshold may equal one."
+      "notes": "For every S in K, the pushforward of P onto the rows indexed by S gives every full history mass 1/2^(|S|T). The predicate imposes no cover condition on K."
     },
     {
       "decl": "CausalTradingFairSubmarkets.hindsightLevel",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in the one-stock curve definition as w_c.",
+      "canonical_reference": "Defined by this work. See The one-stock curve. The formal definition is hindsightLevel in “Markets, traders and the one-stock curve”.",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The real quotient (2m−2c)/(m(m+1)) uses the same floor convention as the threshold, including at half-integer costs."
+      "notes": "For a real c and m given by baseDepth at c, the expression is (2m−2c)/(m(m+1)) in real arithmetic. No inequality on c is part of the definition."
     },
     {
-      "decl": "CausalTradingFairSubmarkets.budgetTotals",
+      "decl": "CausalTradingFairSubmarkets.baseDepth",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in Part B, the feasible totals in the maximum defining V*.",
+      "canonical_reference": "Defined by this work. See The one-stock curve. The formal definition is baseDepth in “Markets, traders and the one-stock curve”.",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "All real allocation vectors in the closed unit box with total at most B are included. Zero coordinates, slack and plateau rates are allowed."
+      "notes": "The natural floor of 2c is incremented by one. For negative c the natural floor is zero. The input c is an arbitrary real."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.threshold",
+      "discipline": "econ-finance",
+      "canonical_reference": "Shannon, A Mathematical Theory of Communication, Bell System Technical Journal 27 (1948), §6 for binary entropy. Defined by this work for the threshold. See The one-stock curve. The formal definition is threshold in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "With m given by baseDepth at c, the expression evaluates binary entropy at 1/(m+1), then divides by ln 2 and by m. The cost argument is unrestricted."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.curve",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See The one-stock curve. The formal definition is curve in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real infimum ranges over all β > 0 of (R ln 2 + psi c β)/β. The definition places no bounds on c or R. The real infimum of a set unbounded below is zero."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.psi",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See The one-stock curve. The formal definition is psi in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Writing M for maxDepth at c and β, the formula subtracts logRatio at M divided by M+1 from logRatio at M+1 divided by M. Neither input has a sign hypothesis. If M is zero the quotient with denominator M is zero."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.maxDepth",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See The one-stock curve. The formal definition is maxDepth in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The natural supremum ranges over M satisfying sinh(β(M−2c)) ≤ M sinh β with real subtraction. There are no hypotheses on c or β. The natural supremum returns zero for an empty or unbounded set."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.logRatio",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See The one-stock curve. The formal definition is logRatio in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For a natural j and real c and β, the expression is the real logarithm of the quotient sinh(β(j−2c))/(j sinh β). Division by zero and log of zero both return zero. A negative argument gives the log of its absolute value."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.allSets",
+      "discipline": "econ-finance",
+      "canonical_reference": "Graham, Knuth and Patashnik, Concrete Mathematics, Addison-Wesley, Chapter 5, Binomial Coefficients. See Setting, Market. The formal definition is allSets in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The family consists of every k-element subset of the n indices. It contains the empty subset when k = 0 and has no members when k > n."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.value",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Setting, Value. The formal definition is value in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real supremum ranges over expected profits for all pairs consisting of a K-fair law and a trader at horizon T. It imposes no sign condition on c or cover condition on K."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.IsTrader",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Setting, Trading. The formal definition is IsTrader in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each input array must give a bounded position path. Whenever two arrays agree on all stocks strictly before a time, their positions at that time must agree for every stock."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.deficit",
+      "discipline": "econ-finance",
+      "canonical_reference": "Shannon, A Mathematical Theory of Communication, Bell System Technical Journal 27 (1948), §6 for entropy. Defined by this work for the deficit on tick arrays. See Setting, entropy in bits, and Part A. The formal definition is deficit in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "From the real product nT the formula subtracts the sum of −p ln p over joint path masses divided by ln 2. A zero mass contributes zero."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.RowsUniform",
+      "discipline": "econ-finance",
+      "canonical_reference": "Grinstead and Snell, Introduction to Probability, American Mathematical Society, §1.2, Discrete Probability Distributions. See Part A, Finite-horizon profit bound. The formal definition is RowsUniform in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each individual row under P assigns mass 1/2^T to every length-T sign history. The condition compares no two rows jointly."
     },
     {
       "decl": "CausalTradingFairSubmarkets.optimum",
       "discipline": "econ-finance",
-      "canonical_reference": "Defined by this work in Part B as V*.",
+      "canonical_reference": "Defined by this work. See Part B, Exact value. The formal definition is optimum in “Markets, traders and the one-stock curve”.",
       "restrictions": [],
       "stated_in": [
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The budget is the number of stocks minus κ. The supremum is attained by value_limit. Restrictions used to construct approximating markets impose no further feasibility conditions."
+      "notes": "This is the real supremum of budgetTotals at the real budget n minus maxSize K. It takes an arbitrary cost vector and family without requiring a cover or a sign bound on costs."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.maxSize",
+      "discipline": "econ-finance",
+      "canonical_reference": "Vazirani, Approximation Algorithms, Springer, Chapter 2, Set Cover for the largest set size. Defined by this work with the empty-family convention. See Setting, the definition of κ. The formal definition is maxSize in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This finite supremum of the member cardinalities returns zero for the empty family. There is no assumption that K covers the indices."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.budgetTotals",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Part B, Exact value. The formal definition is budgetTotals in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A real total belongs to this set if some real vector with entries in [0,1] and sum at most B gives that sum of curve values. B is unrestricted, so a negative B gives an empty set."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.IsCover",
+      "discipline": "econ-finance",
+      "canonical_reference": "Vazirani, Approximation Algorithms, Springer, Chapter 2, Set Cover for set cover. Defined by this work with the nonempty-member condition. See Setting, the family of stocks. The formal definition is IsCover in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each member of K must be nonempty and every stock must belong to some member. On an empty stock set the empty family satisfies both conditions."
+    },
+    {
+      "decl": "CausalTradingFairSubmarkets.regret",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. See Part D, Gap to hindsight. The formal definition is regret in “Markets, traders and the one-stock curve”.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The expectation under P is taken after subtracting the profit of h on each array from maxProfit on that array. The expression requires neither fairness of P nor a trader predicate on h."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "CausalTradingFairSubmarkets.IsFair",
       "kind": "division_operator",
-      "justification": "The reciprocal is in ENNReal. The cardinality 2^(|S|T) is finite and positive, including for an empty history."
+      "justification": "For every finite projection, 2^(|S|T) is finite and nonzero in ENNReal. Its inverse at exponent zero is one."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.Path",
       "kind": "shadows_library_name",
-      "justification": "The qualified abbreviation unfolds to a function on two finite index types with integer-unit values. No topological path structure is involved."
+      "justification": "The local abbreviation expands to a finite array of integer units. Its two indices and sign codomain fix the meaning of Path independently of any library namesake."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.RowsUniform",
       "kind": "division_operator",
-      "justification": "The reciprocal of 2^T is finite and positive in ENNReal and gives mass one when T is zero."
+      "justification": "The mass denominator 2^T is a positive finite ENNReal, even for the empty history."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.curve",
       "kind": "division_operator",
-      "justification": "Only β>0 enters the real quotient. The point β=1 supplies a value and psi_pos bounds the family below for nonnegative R. The log is at 2. See curve_wellDefined."
+      "justification": "The image defining the infimum ranges over β > 0, so the quotient has nonzero real denominator at every point in the image."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.curve",
       "kind": "junk_value_api",
-      "justification": "Only β>0 enters the real quotient. The point β=1 supplies a value and psi_pos bounds the family below for nonnegative R. The log is at 2. See curve_wellDefined."
+      "justification": "The logarithm is at 2. For nonnegative c and R, β = 1 gives a candidate, curve_bddBelow supplies a lower bound and curve_wellDefined gives the GLB."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.curve_parametric",
       "kind": "junk_value_api",
-      "justification": "hasDerivAt_psi gives a genuine derivative at each positive β, including the junctions. The only logarithm displayed is at 2."
+      "justification": "The logarithm is at 2. For positive β, hasDerivAt_psi supplies the derivative at every point including junctions, so deriv is evaluated where it exists."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.curve_small_information",
       "kind": "division_operator",
-      "justification": "The source annotates 5 as real in the exponent 5/6. On the right-hand filter R>0 and ln 2>0, so the square root is of a positive real."
+      "justification": "The exponent is the quotient of real 5 by real 6. There is no integer rounding of the exponent."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.curve_small_information",
       "kind": "junk_value_api",
-      "justification": "The source annotates 5 as real in the exponent 5/6. On the right-hand filter R>0 and ln 2>0, so the square root is of a positive real."
+      "justification": "The right-hand filter has R > 0 and ln 2 > 0, so the real square root is taken of a positive argument there."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.deficit",
       "kind": "division_operator",
-      "justification": "Every atom of a PMF has mass at most one, so conversion to a real is finite. Zero mass contributes zero. Division by positive ln 2 and subtraction from the real product nT give the deficit in deficit_mem."
+      "justification": "Division by the positive real ln 2 converts the entire entropy sum from nats to bits."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.deficit",
       "kind": "junk_value_api",
-      "justification": "Every atom of a PMF has mass at most one, so conversion to a real is finite. Zero mass contributes zero. Division by positive ln 2 and subtraction from the real product nT give the deficit in deficit_mem."
+      "justification": "Each PMF mass is at most one, so toReal loses no infinite mass. The negMulLog summand vanishes at zero and the remaining logarithm is at 2."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.deficit",
       "kind": "nat_truncating_sub",
-      "justification": "Every atom of a PMF has mass at most one, so conversion to a real is finite. Zero mass contributes zero. Division by positive ln 2 and subtraction from the real product nT give the deficit in deficit_mem."
+      "justification": "The cast on n makes nT minus the entropy a real difference. The bounds in deficit_mem follow by proof."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.expect",
       "kind": "junk_value_api",
-      "justification": "A PMF atom is bounded by the total mass one. Conversion to a real therefore retains its mass throughout this finite weighted sum."
+      "justification": "All path masses are finite since they belong to a PMF. Their conversions to reals sum to one."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.fair_submarkets_synthesis",
       "kind": "division_operator",
-      "justification": "The inequalities on k imply n≥1. The quotient k/n and difference from one are real. Both nT and 3T are positive eventually and all constant denominators are positive. The error is a real absolute difference."
+      "justification": "The inequalities 1 ≤ k ≤ n force n positive. The denominators nT and 3T are positive eventually, and the fixed rational constants have nonzero denominators."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.fair_submarkets_synthesis",
       "kind": "nat_truncating_sub",
-      "justification": "The inequalities on k imply n≥1. The quotient k/n and difference from one are real. Both nT and 3T are positive eventually and all constant denominators are positive. The error is a real absolute difference."
+      "justification": "The rate 1−k/n uses real division and subtraction, as does the difference within the numerical error bound. In particular k = n gives rate zero."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.held",
       "kind": "nat_truncating_sub",
-      "justification": "The guard 1≤t excludes index zero before t−1 is used as an array index. The upper guard sends the closing position to zero."
+      "justification": "The guard 1 ≤ t prevents the truncated predecessor at zero from accessing g. The second guard requires the predecessor to lie below T."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.hindsightLevel",
       "kind": "division_operator",
-      "justification": "The floor plus one gives m≥1. Both real factors of m(m+1) are positive."
+      "justification": "The natural floor plus one is at least one, hence the real product m(m+1) cannot vanish."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.hindsight_gap",
       "kind": "division_operator",
-      "justification": "The gapSet_wellDefined proof supplies the uniform law and flat trader and a zero lower bound. Division is by T eventually positive. The level difference and n−κ are real."
+      "justification": "Real division by T at zero returns zero. The limit at infinity is unchanged by discarding that term."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.hindsight_gap",
       "kind": "junk_value_api",
-      "justification": "The gapSet_wellDefined proof supplies the uniform law and flat trader and a zero lower bound. Division is by T eventually positive. The level difference and n−κ are real."
+      "justification": "The uniform law and flat trader supply an admissible pair. Regret is nonnegative for admissible traders at the stated costs, and gapSet_wellDefined proves the GLB."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.hindsight_gap",
       "kind": "nat_truncating_sub",
-      "justification": "The gapSet_wellDefined proof supplies the uniform law and flat trader and a zero lower bound. Division is by T eventually positive. The level difference and n−κ are real."
+      "justification": "The level sum minus optimum and the budget n minus maxSize K are both real differences. The nonnegativity assertion has mathematical content."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.hindsight_level",
       "kind": "division_operator",
-      "justification": "The atTop limit uses positive T eventually. The value assigned to the quotient at zero cannot affect convergence."
+      "justification": "The mean is divided by the real cast of T on an eventually positive sequence. The totalized term at T = 0 does not change convergence."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.least_dependence",
       "kind": "division_operator",
-      "justification": "The level and optimum are real, and T is eventually positive. By deficit_mem the deficit ratio lies between zero and n for positive T, so its limsup is bounded."
+      "justification": "The deficit divided by real T is eventually in [0,n] by deficit_mem, so the limsup is bounded. At T = 0 the quotient is zero."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.least_dependence",
       "kind": "nat_truncating_sub",
-      "justification": "The level and optimum are real, and T is eventually positive. By deficit_mem the deficit ratio lies between zero and n for positive T, so its limsup is bounded."
+      "justification": "The zero-gap premise compares the real difference of the sum of hindsight levels and the optimum to zero without truncation."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.logRatio",
       "kind": "division_operator",
-      "justification": "After casting j to a real, j−2c is positive at every required index. With β>0, both sinh factors and j are positive. Thus the quotient and log are in their intended domains."
+      "justification": "At the intended indices j > 2c with c ≥ 0 and β > 0, j sinh β is positive. The definition itself allows a zero divisor, yielding zero."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.logRatio",
       "kind": "junk_value_api",
-      "justification": "After casting j to a real, j−2c is positive at every required index. With β>0, both sinh factors and j are positive. Thus the quotient and log are in their intended domains."
+      "justification": "Both hyperbolic sines and the ratio are positive for β > 0 and j > 2c ≥ 0. In particular lt_baseDepth and maxDepth_spec secure this for both indices in psi."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.logRatio",
       "kind": "nat_truncating_sub",
-      "justification": "After casting j to a real, j−2c is positive at every required index. With β>0, both sinh factors and j are positive. Thus the quotient and log are in their intended domains."
+      "justification": "The index j is converted to a real before subtracting 2c, so the argument of sinh can retain a negative sign."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.maxDepth",
       "kind": "junk_value_api",
-      "justification": "Subtraction occurs after casting M to a real. baseDepth_mem and depthSet_bddAbove supply a member and a bound. maxDepth_spec identifies the supremum as the greatest element."
+      "justification": "At c ≥ 0 and β > 0, baseDepth_mem and depthSet_bddAbove ensure a nonempty bounded set, and maxDepth_spec proves greatest membership."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.maxDepth",
       "kind": "nat_truncating_sub",
-      "justification": "Subtraction occurs after casting M to a real. baseDepth_mem and depthSet_bddAbove supply a member and a bound. maxDepth_spec identifies the supremum as the greatest element."
+      "justification": "Each candidate M is cast to a real before the cost term is subtracted, including at M = 0."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.maxDepth_breakpoints",
       "kind": "nat_truncating_sub",
-      "justification": "The index is cast to a real before subtracting 2c. The indices in the root equation exceed 2c and the sequence starts at m+1."
+      "justification": "The root equation uses the real difference j−2c. The index condition gives j−2c > 1 on the root tail."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.maxDepth_spec",
       "kind": "nat_truncating_sub",
-      "justification": "The difference M−2c is real even at candidate zero. The greatest element is at least m>2c, ensuring both subsequent log arguments are positive."
+      "justification": "The set in IsGreatest tests the sinh inequality with real M−2c for every natural candidate, including those below 2c."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.maxProfit",
       "kind": "junk_value_api",
-      "justification": "The flat array is feasible, and maxProfit_isGreatest proves the supremum is attained over the full position box."
+      "justification": "For each array, maxProfit_isGreatest proves attainment in the bounded position box and gives an upper bound for every feasible profit."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.maxSize",
       "kind": "junk_value_api",
-      "justification": "For n≥1 a cover must have a member. A finite family then has a largest cardinality. In the extra empty case the natural supremum is zero."
+      "justification": "Finset.sup on naturals assigns zero to the empty family. A cover of a positive number of stocks has a member, and maxSize_le bounds the supremum by n."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.optimum",
       "kind": "junk_value_api",
-      "justification": "The subtraction is real and maxSize_le ensures a nonnegative budget. Zero rates are feasible and optimum_isGreatest supplies an attained finite total."
+      "justification": "The zero vector is feasible since maxSize K ≤ n. For nonnegative costs optimum_isGreatest proves attainment and maximality on the feasible set."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.optimum",
       "kind": "nat_truncating_sub",
-      "justification": "The subtraction is real and maxSize_le ensures a nonnegative budget. Zero rates are feasible and optimum_isGreatest supplies an attained finite total."
+      "justification": "The budget starts with the real cast of n, so subtracting maxSize K is a real operation. Its sign follows from maxSize_le."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.profit_bound",
       "kind": "division_operator",
-      "justification": "The explicit hypothesis T≥1 makes the denominator positive in the real allocation bound."
+      "justification": "The bound D/T uses the cast of T with the explicit hypothesis 1 ≤ T."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.profit_bound_equal_costs",
       "kind": "division_operator",
-      "justification": "Both n and T are positive by hypothesis. Their product is real in the quotient and deficit_mem puts the rate in the unit interval."
+      "justification": "Both factors of nT are positive by hypothesis, and deficit_mem places D/(nT) in the closed unit interval."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.psi",
       "kind": "division_operator",
-      "justification": "For nonnegative cost and positive β, maxDepth_spec gives M≥m≥1. Both crossed denominators M and M+1 are positive reals."
+      "justification": "For c ≥ 0 and β > 0 the floor bound in maxDepth_spec gives M ≥ 1. Both denominators are real and positive there, though a quotient by zero would return zero outside those hypotheses."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.psi_zero_cost",
       "kind": "junk_value_api",
-      "justification": "Real.cosh is positive at every real parameter. The log-cosh expression is therefore defined on the stated positive domain."
+      "justification": "The real hyperbolic cosine is strictly positive, so log cosh β is the ordinary natural logarithm."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.regret",
       "kind": "nat_truncating_sub",
-      "justification": "Both pathwise profits are real. The subtraction inside expectation is ordinary signed subtraction, with nonnegativity for admissible traders following from maximization."
+      "justification": "Both operands of the subtraction inside the expectation are real profits. The signed difference is taken before averaging."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.sample_values",
       "kind": "division_operator",
-      "justification": "All divisions specifying costs, rates and levels are real with strictly positive numeral denominators. Set.Ico preserves the strict upper cutoffs."
+      "justification": "All cost, rate and level fractions are real with positive integer denominators. The decimal endpoints are exact real constants."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.stockProfit",
       "kind": "nat_truncating_sub",
-      "justification": "The gain and turnover charge are real and their signed difference can be negative. The position changes are also subtracted in the reals before applying absolute value."
+      "justification": "Both the net deduction from the real gain sum and each change between held positions are real subtractions. Absolute value is applied to the signed changes."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.three_stock_example",
       "kind": "division_operator",
-      "justification": "The denominator 3T is positive under the first bound and eventually positive for the other two clauses. The fixed cost and limiting level have positive real denominators."
+      "justification": "The finite bound requires T ≥ 1, and both eventual assertions can discard T = 0. The factors 3T are then positive. The constants 3/4 and 5/12 are real fractions."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.threshold",
       "kind": "division_operator",
-      "justification": "The two integer-derived denominators m and m+1 are positive in the reals. The binary entropy input is in (0,1) and division by positive ln 2 gives bits."
+      "justification": "For every real cost, the floor plus one gives m ≥ 1, so m and m+1 have positive real casts. The conversion divisor ln 2 is positive as well."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.threshold",
       "kind": "junk_value_api",
-      "justification": "The two integer-derived denominators m and m+1 are positive in the reals. The binary entropy input is in (0,1) and division by positive ln 2 gives bits."
+      "justification": "The logarithm is at 2 and the entropy input 1/(m+1) lies in (0,1/2] by the definition of baseDepth."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.value",
       "kind": "junk_value_api",
-      "justification": "The uniform law and flat trader give zero. valueSet_bddAbove bounds the payoffs for nonnegative costs and value_wellDefined establishes the least upper bound."
+      "justification": "The uniform law and zero trader give a feasible value. For nonnegative costs profit is bounded above, and value_wellDefined proves the least upper bound property."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.value_limit",
       "kind": "division_operator",
-      "justification": "The budget subtracts a cardinality from a real n. The only variable denominator in the limit is T, positive on a tail."
+      "justification": "The sequence divides by the real cast of T, positive eventually. The finite inequality has the explicit lower cutoff T ≥ 1."
     },
     {
       "declaration": "CausalTradingFairSubmarkets.value_limit",
       "kind": "nat_truncating_sub",
-      "justification": "The budget subtracts a cardinality from a real n. The only variable denominator in the limit is T, positive on a tail."
+      "justification": "The feasible budget in IsGreatest is a real subtraction after casting n. Its nonnegativity follows from the cardinality bound on maxSize."
     }
-  ]
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
 }
