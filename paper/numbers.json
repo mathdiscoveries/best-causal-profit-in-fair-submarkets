@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "strict_gap",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "benchmark",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "threshold": {
+      "auxiliary": false,
+      "key": "threshold",
+      "note": "Bits per tick per stock",
+      "ratio": null,
+      "raw": "0.4591479170272448",
+      "tex": "0.4591",
+      "word": null
+    }
+  }
+}
