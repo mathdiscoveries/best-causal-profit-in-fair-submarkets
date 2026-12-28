@@ -1,0 +1,314 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "10dcb84ac64404e34b669324e9f1f6a743d0e5bdee192aea3252bdf1b3becc12",
+    "lake-manifest.json": "2ebfe175f3dc1de31b6703a8580309d5cc1c7706d5f67b72f8c894868071f0af",
+    "lakefile.toml": "58029a1bda638447236a9a4082983cfdf3c81e508881dee250d5342bc19ff9bf",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "2e24cf86b182ca55524882b4b5c059ebfd0c3fcdbf17e7617e5a7e34b039d03e",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "CausalTradingFairSubmarkets.IsFair",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at ENNReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.Path",
+        "details": [
+          "Path"
+        ],
+        "kind": "shadows_library_name"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.RowsUniform",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at ENNReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.curve",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.curve",
+        "details": [
+          "InfSet.sInf",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.curve_parametric",
+        "details": [
+          "Real.log",
+          "deriv"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.curve_small_information",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.curve_small_information",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.deficit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.deficit",
+        "details": [
+          "ENNReal.toReal",
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.expect",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.fair_submarkets_synthesis",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.held",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.hindsightLevel",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.hindsight_gap",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.hindsight_gap",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.hindsight_level",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.least_dependence",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.logRatio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.logRatio",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.maxDepth",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.maxProfit",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.maxSize",
+        "details": [
+          "Finset.sup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.optimum",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.profit_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.profit_bound_equal_costs",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.psi",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.psi_zero_cost",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.sample_values",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.three_stock_example",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.threshold",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.threshold",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.value",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "CausalTradingFairSubmarkets.value_limit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "CausalTradingFairSubmarkets.curve_parametric": "∃ (c : ℝ) (_ : 0 ≤ c) (R : ℝ) (_ : R ∈ Set.Ioo 0 (CausalTradingFairSubmarkets.threshold c)), True",
+      "CausalTradingFairSubmarkets.curve_shape": "∃ (c : ℝ) (_ : 0 ≤ c), True",
+      "CausalTradingFairSubmarkets.curve_small_information": "∃ (c : ℝ) (_ : 0 ≤ c), True",
+      "CausalTradingFairSubmarkets.fair_submarkets_synthesis": "∃ (n : ℕ) (k : ℕ) (_ : 1 ≤ k) (_ : k ≤ n) (c : ℝ) (_ : 0 ≤ c), True",
+      "CausalTradingFairSubmarkets.hindsight_gap": "∃ (n : ℕ) (c : Fin n → ℝ) (_ : ∀ (i : Fin n), 0 ≤ c i) (K : Finset (Finset (Fin n))) (_ : CausalTradingFairSubmarkets.IsCover K), True",
+      "CausalTradingFairSubmarkets.hindsight_level": "∃ (n : ℕ) (c : Fin n → ℝ) (_ : ∀ (i : Fin n), 0 ≤ c i) (K : Finset (Finset (Fin n))) (_ : CausalTradingFairSubmarkets.IsCover K), True",
+      "CausalTradingFairSubmarkets.least_dependence": "∃ (n : ℕ) (c : Fin n → ℝ) (_ : ∀ (i : Fin n), 0 ≤ c i) (K : Finset (Finset (Fin n))) (_ : CausalTradingFairSubmarkets.IsCover K) (_ : ∑ i : Fin n, CausalTradingFairSubmarkets.hindsightLevel (c i) - CausalTradingFairSubmarkets.optimum c K = 0), True",
+      "CausalTradingFairSubmarkets.maxDepth_breakpoints": "∃ (c : ℝ) (_ : 0 < c), True",
+      "CausalTradingFairSubmarkets.maxDepth_spec": "∃ (c : ℝ) (β : ℝ) (_ : 0 ≤ c) (_ : 0 < β), True",
+      "CausalTradingFairSubmarkets.profit_bound": "∃ (n : ℕ) (T : ℕ) (_ : 1 ≤ T) (c : Fin n → ℝ) (_ : ∀ (i : Fin n), 0 ≤ c i) (P : PMF (CausalTradingFairSubmarkets.Path n T)) (_ : CausalTradingFairSubmarkets.RowsUniform P) (h : CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ) (_ : CausalTradingFairSubmarkets.IsTrader h), True",
+      "CausalTradingFairSubmarkets.profit_bound_equal_costs": "∃ (n : ℕ) (T : ℕ) (_ : 1 ≤ n) (_ : 1 ≤ T) (c : ℝ) (_ : 0 ≤ c) (P : PMF (CausalTradingFairSubmarkets.Path n T)) (_ : CausalTradingFairSubmarkets.RowsUniform P) (h : CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ) (_ : CausalTradingFairSubmarkets.IsTrader h), True",
+      "CausalTradingFairSubmarkets.psi_zero_cost": "∃ (β : ℝ) (_ : 0 < β), True",
+      "CausalTradingFairSubmarkets.sample_values": "True",
+      "CausalTradingFairSubmarkets.three_stock_example": "True",
+      "CausalTradingFairSubmarkets.value_limit": "∃ (n : ℕ) (c : Fin n → ℝ) (_ : ∀ (i : Fin n), 0 ≤ c i) (K : Finset (Finset (Fin n))) (_ : CausalTradingFairSubmarkets.IsCover K), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "CausalTradingFairSubmarkets.curve_parametric": "7f1be72df37bad5222d0adb2ad222e26c7e2f471ed0286565996c8aaf04004d8",
+      "CausalTradingFairSubmarkets.curve_shape": "20d85b6b2e04cbe48db3f212921e03d16827097aa5cbc71664448a9fa8b923ea",
+      "CausalTradingFairSubmarkets.curve_small_information": "1b964336634505f52b8aceefd1a01caea74c253254c85e03e387174d0ccc19f0",
+      "CausalTradingFairSubmarkets.fair_submarkets_synthesis": "8957ab3fa77efaeb5e6ea296506df4b8c5cbe0bc2b431f721226e6b78ad330fa",
+      "CausalTradingFairSubmarkets.hindsight_gap": "d576dbb8ee3f5d236a396b3cb5cae9a01bf0256f5eec913d3ab821c099f5939b",
+      "CausalTradingFairSubmarkets.hindsight_level": "fee07847bb75a7da3a8a54eeda026c793efd7844bb0a61d8ab8a312f82f77931",
+      "CausalTradingFairSubmarkets.least_dependence": "145f49fb5007136f3bb508d8ca343e5a6c9eaa05a7e076a2c1790adb2f34ed64",
+      "CausalTradingFairSubmarkets.maxDepth_breakpoints": "44e826ef917a0e1bd4c75f94ca4f3709ef858b83aeaae78e956dc41e1fd2b8db",
+      "CausalTradingFairSubmarkets.maxDepth_spec": "33b56ad8717cef162bf9b5a08ccac7cd11333298d4445802ed215d71067561f6",
+      "CausalTradingFairSubmarkets.profit_bound": "b3ab7b39056d2701bbf769c630c52f0282e8655439641f079584f41695e61985",
+      "CausalTradingFairSubmarkets.profit_bound_equal_costs": "95359fdf9fa01347486734ae3b1cfd341c93c47b65136a557109d6b25d7fcb75",
+      "CausalTradingFairSubmarkets.psi_zero_cost": "65befb047e028040f5621a38a7c509869d3f60c50fa11ac17007da1831fedfd6",
+      "CausalTradingFairSubmarkets.sample_values": "f3ba8fd6f3501b2f694a93210887036a5cac050f3678dcf4b523ca29e1642493",
+      "CausalTradingFairSubmarkets.three_stock_example": "7fcca856d0d8b276504ef6d333393c7e829ab67d0702a977a277bf0ca5622280",
+      "CausalTradingFairSubmarkets.value_limit": "937092a3dcba74ef419ad67bebdad4a44e47e2f4174b621d82fcad731763483d"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "CausalTradingFairSubmarkets"
+}

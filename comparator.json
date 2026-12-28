@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CausalTradingFairSubmarkets.fair_submarkets_synthesis",
+    "CausalTradingFairSubmarkets.maxDepth_spec",
+    "CausalTradingFairSubmarkets.psi_zero_cost",
+    "CausalTradingFairSubmarkets.profit_bound",
+    "CausalTradingFairSubmarkets.profit_bound_equal_costs",
+    "CausalTradingFairSubmarkets.value_limit",
+    "CausalTradingFairSubmarkets.curve_shape",
+    "CausalTradingFairSubmarkets.curve_parametric",
+    "CausalTradingFairSubmarkets.maxDepth_breakpoints",
+    "CausalTradingFairSubmarkets.curve_small_information",
+    "CausalTradingFairSubmarkets.hindsight_level",
+    "CausalTradingFairSubmarkets.hindsight_gap",
+    "CausalTradingFairSubmarkets.least_dependence",
+    "CausalTradingFairSubmarkets.sample_values",
+    "CausalTradingFairSubmarkets.three_stock_example"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

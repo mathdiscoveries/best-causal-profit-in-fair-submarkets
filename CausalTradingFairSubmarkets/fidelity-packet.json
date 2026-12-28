@@ -1,0 +1,583 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.IsCover",
+      "type": "{n : ℕ} → Finset (Finset (Fin n)) → Prop",
+      "value": "fun {n : ℕ} (K : Finset (Finset (Fin n))) => (∀ S ∈ K, S.Nonempty) ∧ ∀ (i : Fin n), ∃ S ∈ K, i ∈ S"
+    },
+    {
+      "equations": [
+        {
+          "name": "CausalTradingFairSubmarkets.IsFair.eq_1",
+          "statement": "∀ {n T : ℕ} (K : Finset (Finset (Fin n))) (P : PMF (CausalTradingFairSubmarkets.Path n T)), CausalTradingFairSubmarkets.IsFair K P = ∀ S ∈ K, ∀ (y : ↥S → Fin T → ℤˣ), (PMF.map (fun (x : CausalTradingFairSubmarkets.Path n T) (i : ↥S) => x (↑i : Fin n)) P : (↥S → Fin T → ℤˣ) → ENNReal) y = (2 ^ (S.card * T))⁻¹"
+        }
+      ],
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.IsFair",
+      "type": "{n T : ℕ} → Finset (Finset (Fin n)) → PMF (CausalTradingFairSubmarkets.Path n T) → Prop",
+      "value": "fun {n T : ℕ} (K : Finset (Finset (Fin n))) (P : PMF (CausalTradingFairSubmarkets.Path n T)) =>\n  ∀ S ∈ K,\n    ∀ (y : ↥S → Fin T → ℤˣ),\n      (PMF.map (fun (x : CausalTradingFairSubmarkets.Path n T) (i : ↥S) => x ↑i) P) y = (2 ^ (S.card * T))⁻¹",
+      "value_typed": "fun {n T : ℕ} (K : Finset (Finset (Fin n))) (P : PMF (CausalTradingFairSubmarkets.Path n T)) =>\n  ∀ S ∈ K,\n    ∀ (y : ↥S → Fin T → ℤˣ),\n      (PMF.map (fun (x : CausalTradingFairSubmarkets.Path n T) (i : ↥S) => x (↑i : Fin n)) P :\n            (↥S → Fin T → ℤˣ) → ENNReal)\n          y =\n        (2 ^ (S.card * T))⁻¹"
+    },
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.IsPosition",
+      "type": "{n T : ℕ} → (Fin n → Fin T → ℝ) → Prop",
+      "value": "fun {n T : ℕ} (g : Fin n → Fin T → ℝ) => ∀ (i : Fin n) (t : Fin T), |g i t| ≤ 1"
+    },
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.IsTrader",
+      "type": "{n T : ℕ} → (CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ) → Prop",
+      "value": "fun {n T : ℕ} (h : CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ) =>\n  (∀ (x : CausalTradingFairSubmarkets.Path n T), CausalTradingFairSubmarkets.IsPosition (h x)) ∧\n    ∀ (t : Fin T) (x y : CausalTradingFairSubmarkets.Path n T),\n      (∀ (i : Fin n), ∀ s < t, x i s = y i s) → ∀ (i : Fin n), h x i t = h y i t"
+    },
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.Path",
+      "type": "ℕ → ℕ → Type",
+      "value": "fun (n T : ℕ) => Fin n → Fin T → ℤˣ"
+    },
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.RowsUniform",
+      "type": "{n T : ℕ} → PMF (CausalTradingFairSubmarkets.Path n T) → Prop",
+      "value": "fun {n T : ℕ} (P : PMF (CausalTradingFairSubmarkets.Path n T)) =>\n  ∀ (i : Fin n) (y : Fin T → ℤˣ), (PMF.map (fun (x : CausalTradingFairSubmarkets.Path n T) => x i) P) y = (2 ^ T)⁻¹",
+      "value_typed": "fun {n T : ℕ} (P : PMF (CausalTradingFairSubmarkets.Path n T)) =>\n  ∀ (i : Fin n) (y : Fin T → ℤˣ),\n    (PMF.map (fun (x : CausalTradingFairSubmarkets.Path n T) => x i) P : (Fin T → ℤˣ) → ENNReal) y = (2 ^ T)⁻¹"
+    },
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.allSets",
+      "type": "(n : ℕ) → ℕ → Finset (Finset (Fin n))",
+      "value": "fun (n k : ℕ) => Finset.powersetCard k Finset.univ"
+    },
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.baseDepth",
+      "type": "ℝ → ℕ",
+      "value": "fun (c : ℝ) => ⌊2 * c⌋₊ + 1"
+    },
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.budgetTotals",
+      "type": "{n : ℕ} → (Fin n → ℝ) → ℝ → Set ℝ",
+      "value": "fun {n : ℕ} (c : Fin n → ℝ) (B : ℝ) =>\n  {v : ℝ |\n    ∃ (R : Fin n → ℝ),\n      (∀ (i : Fin n), R i ∈ Set.Icc 0 1) ∧\n        ∑ i : Fin n, R i ≤ B ∧ v = ∑ i : Fin n, CausalTradingFairSubmarkets.curve (c i) (R i)}"
+    },
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.curve",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (c R : ℝ) => sInf ((fun (β : ℝ) => (R * Real.log 2 + CausalTradingFairSubmarkets.psi c β) / β) '' Set.Ioi 0)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.deficit",
+      "type": "{n T : ℕ} → PMF (CausalTradingFairSubmarkets.Path n T) → ℝ",
+      "value": "fun {n T : ℕ} (P : PMF (CausalTradingFairSubmarkets.Path n T)) =>\n  ↑n * ↑T - (∑ x : CausalTradingFairSubmarkets.Path n T, (P x).toReal.negMulLog) / Real.log 2",
+      "value_typed": "fun {n T : ℕ} (P : PMF (CausalTradingFairSubmarkets.Path n T)) =>\n  (↑n : ℝ) * (↑T : ℝ) -\n    (∑ x : CausalTradingFairSubmarkets.Path n T,\n        ((P : CausalTradingFairSubmarkets.Path n T → ENNReal) x).toReal.negMulLog) /\n      Real.log 2"
+    },
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.expect",
+      "type": "{n T : ℕ} → PMF (CausalTradingFairSubmarkets.Path n T) → (CausalTradingFairSubmarkets.Path n T → ℝ) → ℝ",
+      "value": "fun {n T : ℕ} (P : PMF (CausalTradingFairSubmarkets.Path n T)) (f : CausalTradingFairSubmarkets.Path n T → ℝ) =>\n  ∑ x : CausalTradingFairSubmarkets.Path n T, (P x).toReal * f x",
+      "value_typed": "fun {n T : ℕ} (P : PMF (CausalTradingFairSubmarkets.Path n T)) (f : CausalTradingFairSubmarkets.Path n T → ℝ) =>\n  ∑ x : CausalTradingFairSubmarkets.Path n T, ((P : CausalTradingFairSubmarkets.Path n T → ENNReal) x).toReal * f x"
+    },
+    {
+      "equations": [
+        {
+          "name": "CausalTradingFairSubmarkets.held.eq_1",
+          "statement": "∀ {T : ℕ} (g : Fin T → ℝ) (t : ℕ), CausalTradingFairSubmarkets.held g t = if h : 1 ≤ t ∧ t - 1 < T then g ⟨t - 1, ⋯⟩ else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.held",
+      "type": "{T : ℕ} → (Fin T → ℝ) → ℕ → ℝ",
+      "value": "fun {T : ℕ} (g : Fin T → ℝ) (t : ℕ) => if h : 1 ≤ t ∧ t - 1 < T then g ⟨t - 1, ⋯⟩ else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.hindsightLevel",
+      "type": "ℝ → ℝ",
+      "value": "fun (c : ℝ) =>\n  (2 * ↑(CausalTradingFairSubmarkets.baseDepth c) - 2 * c) /\n    (↑(CausalTradingFairSubmarkets.baseDepth c) * (↑(CausalTradingFairSubmarkets.baseDepth c) + 1))",
+      "value_typed": "fun (c : ℝ) =>\n  (2 * (↑(CausalTradingFairSubmarkets.baseDepth c) : ℝ) - 2 * c) /\n    ((↑(CausalTradingFairSubmarkets.baseDepth c) : ℝ) * ((↑(CausalTradingFairSubmarkets.baseDepth c) : ℝ) + 1))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.logRatio",
+      "type": "ℝ → ℕ → ℝ → ℝ",
+      "value": "fun (c : ℝ) (j : ℕ) (β : ℝ) => Real.log (Real.sinh (β * (↑j - 2 * c)) / (↑j * Real.sinh β))",
+      "value_typed": "fun (c : ℝ) (j : ℕ) (β : ℝ) => Real.log (Real.sinh (β * ((↑j : ℝ) - 2 * c)) / ((↑j : ℝ) * Real.sinh β))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.maxDepth",
+      "type": "ℝ → ℝ → ℕ",
+      "value": "fun (c β : ℝ) => sSup {M : ℕ | Real.sinh (β * (↑M - 2 * c)) ≤ ↑M * Real.sinh β}",
+      "value_typed": "fun (c β : ℝ) => sSup {M : ℕ | Real.sinh (β * ((↑M : ℝ) - 2 * c)) ≤ (↑M : ℝ) * Real.sinh β}"
+    },
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.maxProfit",
+      "type": "{n T : ℕ} → (Fin n → ℝ) → CausalTradingFairSubmarkets.Path n T → ℝ",
+      "value": "fun {n T : ℕ} (c : Fin n → ℝ) (x : CausalTradingFairSubmarkets.Path n T) =>\n  sSup\n    {v : ℝ |\n      ∃ (g : Fin n → Fin T → ℝ),\n        CausalTradingFairSubmarkets.IsPosition g ∧ v = CausalTradingFairSubmarkets.profit c g x}"
+    },
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.maxSize",
+      "type": "{n : ℕ} → Finset (Finset (Fin n)) → ℕ",
+      "value": "fun {n : ℕ} (K : Finset (Finset (Fin n))) => K.sup Finset.card"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.optimum",
+      "type": "{n : ℕ} → (Fin n → ℝ) → Finset (Finset (Fin n)) → ℝ",
+      "value": "fun {n : ℕ} (c : Fin n → ℝ) (K : Finset (Finset (Fin n))) =>\n  sSup (CausalTradingFairSubmarkets.budgetTotals c (↑n - ↑(CausalTradingFairSubmarkets.maxSize K)))",
+      "value_typed": "fun {n : ℕ} (c : Fin n → ℝ) (K : Finset (Finset (Fin n))) =>\n  sSup (CausalTradingFairSubmarkets.budgetTotals c ((↑n : ℝ) - (↑(CausalTradingFairSubmarkets.maxSize K) : ℝ)))"
+    },
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.profit",
+      "type": "{n T : ℕ} → (Fin n → ℝ) → (Fin n → Fin T → ℝ) → CausalTradingFairSubmarkets.Path n T → ℝ",
+      "value": "fun {n T : ℕ} (c : Fin n → ℝ) (g : Fin n → Fin T → ℝ) (x : CausalTradingFairSubmarkets.Path n T) =>\n  ∑ i : Fin n, CausalTradingFairSubmarkets.stockProfit (c i) (g i) (x i)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.psi",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (c β : ℝ) =>\n  CausalTradingFairSubmarkets.logRatio c (CausalTradingFairSubmarkets.maxDepth c β + 1) β /\n      ↑(CausalTradingFairSubmarkets.maxDepth c β) -\n    CausalTradingFairSubmarkets.logRatio c (CausalTradingFairSubmarkets.maxDepth c β) β /\n      (↑(CausalTradingFairSubmarkets.maxDepth c β) + 1)",
+      "value_typed": "fun (c β : ℝ) =>\n  CausalTradingFairSubmarkets.logRatio c (CausalTradingFairSubmarkets.maxDepth c β + 1) β /\n      (↑(CausalTradingFairSubmarkets.maxDepth c β) : ℝ) -\n    CausalTradingFairSubmarkets.logRatio c (CausalTradingFairSubmarkets.maxDepth c β) β /\n      ((↑(CausalTradingFairSubmarkets.maxDepth c β) : ℝ) + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.regret",
+      "type": "{n T : ℕ} →\n  (Fin n → ℝ) →\n    PMF (CausalTradingFairSubmarkets.Path n T) → (CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ) → ℝ",
+      "value": "fun {n T : ℕ} (c : Fin n → ℝ) (P : PMF (CausalTradingFairSubmarkets.Path n T))\n    (h : CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ) =>\n  CausalTradingFairSubmarkets.expect P fun (x : CausalTradingFairSubmarkets.Path n T) =>\n    CausalTradingFairSubmarkets.maxProfit c x - CausalTradingFairSubmarkets.profit c (h x) x"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.stockProfit",
+      "type": "{T : ℕ} → ℝ → (Fin T → ℝ) → (Fin T → ℤˣ) → ℝ",
+      "value": "fun {T : ℕ} (c : ℝ) (g : Fin T → ℝ) (x : Fin T → ℤˣ) =>\n  ∑ t : Fin T, g t * ↑↑(x t) -\n    c * ∑ t ∈ Finset.range (T + 1), |CausalTradingFairSubmarkets.held g (t + 1) - CausalTradingFairSubmarkets.held g t|",
+      "value_typed": "fun {T : ℕ} (c : ℝ) (g : Fin T → ℝ) (x : Fin T → ℤˣ) =>\n  ∑ t : Fin T, g t * (↑(↑(x t) : ℤ) : ℝ) -\n    c * ∑ t ∈ Finset.range (T + 1), |CausalTradingFairSubmarkets.held g (t + 1) - CausalTradingFairSubmarkets.held g t|"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.threshold",
+      "type": "ℝ → ℝ",
+      "value": "fun (c : ℝ) =>\n  Real.binEntropy (1 / (↑(CausalTradingFairSubmarkets.baseDepth c) + 1)) / Real.log 2 /\n    ↑(CausalTradingFairSubmarkets.baseDepth c)",
+      "value_typed": "fun (c : ℝ) =>\n  Real.binEntropy (1 / ((↑(CausalTradingFairSubmarkets.baseDepth c) : ℝ) + 1)) / Real.log 2 /\n    (↑(CausalTradingFairSubmarkets.baseDepth c) : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalTradingFairSubmarkets.value",
+      "type": "{n : ℕ} → (Fin n → ℝ) → Finset (Finset (Fin n)) → ℕ → ℝ",
+      "value": "fun {n : ℕ} (c : Fin n → ℝ) (K : Finset (Finset (Fin n))) (T : ℕ) =>\n  sSup\n    {v : ℝ |\n      ∃ (P : PMF (CausalTradingFairSubmarkets.Path n T)) (h : CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ),\n        CausalTradingFairSubmarkets.IsFair K P ∧\n          CausalTradingFairSubmarkets.IsTrader h ∧\n            v =\n              CausalTradingFairSubmarkets.expect P fun (x : CausalTradingFairSubmarkets.Path n T) =>\n                CausalTradingFairSubmarkets.profit c (h x) x}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "CausalTradingFairSubmarkets.IsFair",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.Path",
+      "details": [
+        "Path"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.RowsUniform",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.curve",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.curve",
+      "details": [
+        "InfSet.sInf",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.curve_parametric",
+      "details": [
+        "Real.log",
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.curve_small_information",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.curve_small_information",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.deficit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.deficit",
+      "details": [
+        "ENNReal.toReal",
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.expect",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.fair_submarkets_synthesis",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.held",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.hindsightLevel",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.hindsight_gap",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.hindsight_gap",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.hindsight_level",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.least_dependence",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.logRatio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.logRatio",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.maxDepth",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.maxProfit",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.maxSize",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.optimum",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.profit_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.profit_bound_equal_costs",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.psi",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.psi_zero_cost",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.sample_values",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.three_stock_example",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.threshold",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.threshold",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.value",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalTradingFairSubmarkets.value_limit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "CausalTradingFairSubmarkets.curve_parametric",
+      "statement": "∀ (c : ℝ), 0 ≤ c → ∀ R ∈ Set.Ioo 0 (CausalTradingFairSubmarkets.threshold c), (∃ (β : ℝ), 0 < β ∧ R * Real.log 2 = β * deriv (CausalTradingFairSubmarkets.psi c) β - CausalTradingFairSubmarkets.psi c β) ∧ ∀ (β : ℝ), 0 < β → R * Real.log 2 = β * deriv (CausalTradingFairSubmarkets.psi c) β - CausalTradingFairSubmarkets.psi c β → CausalTradingFairSubmarkets.curve c R = deriv (CausalTradingFairSubmarkets.psi c) β",
+      "statement_sha256": "7f1be72df37bad5222d0adb2ad222e26c7e2f471ed0286565996c8aaf04004d8"
+    },
+    {
+      "name": "CausalTradingFairSubmarkets.curve_shape",
+      "statement": "∀ (c : ℝ), 0 ≤ c → ConvexOn ℝ (Set.Ioi 0) (CausalTradingFairSubmarkets.psi c) ∧ ContDiffOn ℝ 1 (CausalTradingFairSubmarkets.psi c) (Set.Ioi 0) ∧ CausalTradingFairSubmarkets.threshold c ∈ Set.Ioc 0 1 ∧ ConcaveOn ℝ (Set.Icc 0 1) (CausalTradingFairSubmarkets.curve c) ∧ ContinuousOn (CausalTradingFairSubmarkets.curve c) (Set.Icc 0 1) ∧ CausalTradingFairSubmarkets.curve c 0 = 0 ∧ StrictMonoOn (CausalTradingFairSubmarkets.curve c) (Set.Icc 0 (CausalTradingFairSubmarkets.threshold c)) ∧ ∀ R ∈ Set.Icc (CausalTradingFairSubmarkets.threshold c) 1, CausalTradingFairSubmarkets.curve c R = CausalTradingFairSubmarkets.hindsightLevel c",
+      "statement_sha256": "20d85b6b2e04cbe48db3f212921e03d16827097aa5cbc71664448a9fa8b923ea"
+    },
+    {
+      "name": "CausalTradingFairSubmarkets.curve_small_information",
+      "statement": "∀ (c : ℝ), 0 ≤ c → (fun (R : ℝ) => CausalTradingFairSubmarkets.curve c R - √(2 * R * Real.log 2)) =O[nhdsWithin 0 (Set.Ioi 0)] fun (R : ℝ) => R ^ (5 / 6)",
+      "statement_sha256": "1b964336634505f52b8aceefd1a01caea74c253254c85e03e387174d0ccc19f0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalTradingFairSubmarkets.fair_submarkets_synthesis",
+      "statement": "∀ (n k : ℕ), 1 ≤ k → k ≤ n → ∀ (c : ℝ), 0 ≤ c → (∀ (T : ℕ), 1 ≤ T → CausalTradingFairSubmarkets.value (fun (x : Fin n) => c) (CausalTradingFairSubmarkets.allSets n k) T ≤ ↑n * ↑T * CausalTradingFairSubmarkets.curve c (1 - ↑k / ↑n)) ∧ Filter.Tendsto (fun (T : ℕ) => CausalTradingFairSubmarkets.value (fun (x : Fin n) => c) (CausalTradingFairSubmarkets.allSets n k) T / (↑n * ↑T)) Filter.atTop (nhds (CausalTradingFairSubmarkets.curve c (1 - ↑k / ↑n))) ∧ ConcaveOn ℝ (Set.Icc 0 1) (CausalTradingFairSubmarkets.curve c) ∧ CausalTradingFairSubmarkets.curve c 0 = 0 ∧ (∀ R ∈ Set.Icc (CausalTradingFairSubmarkets.threshold c) 1, CausalTradingFairSubmarkets.curve c R = CausalTradingFairSubmarkets.hindsightLevel c) ∧ |CausalTradingFairSubmarkets.curve (3 / 4) (1 / 3) - 0.39316| < 1e-5 ∧ ∀ (P : (T : ℕ) → PMF (CausalTradingFairSubmarkets.Path 3 T)), (∀ (T : ℕ), CausalTradingFairSubmarkets.IsFair (CausalTradingFairSubmarkets.allSets 3 2) (P T)) → Filter.Tendsto (fun (T : ℕ) => CausalTradingFairSubmarkets.expect (P T) (CausalTradingFairSubmarkets.maxProfit fun (x : Fin 3) => 3 / 4) / (3 * ↑T)) Filter.atTop (nhds (5 / 12))",
+      "statement_sha256": "8957ab3fa77efaeb5e6ea296506df4b8c5cbe0bc2b431f721226e6b78ad330fa",
+      "statement_typed": "∀ (n k : ℕ), 1 ≤ k → k ≤ n → ∀ (c : ℝ), 0 ≤ c → (∀ (T : ℕ), 1 ≤ T → CausalTradingFairSubmarkets.value (fun (x : Fin n) => c) (CausalTradingFairSubmarkets.allSets n k) T ≤ (↑n : ℝ) * (↑T : ℝ) * CausalTradingFairSubmarkets.curve c (1 - (↑k : ℝ) / (↑n : ℝ))) ∧ Filter.Tendsto (fun (T : ℕ) => CausalTradingFairSubmarkets.value (fun (x : Fin n) => c) (CausalTradingFairSubmarkets.allSets n k) T / ((↑n : ℝ) * (↑T : ℝ))) Filter.atTop (nhds (CausalTradingFairSubmarkets.curve c (1 - (↑k : ℝ) / (↑n : ℝ)))) ∧ ConcaveOn ℝ (Set.Icc 0 1) (CausalTradingFairSubmarkets.curve c) ∧ CausalTradingFairSubmarkets.curve c 0 = 0 ∧ (∀ R ∈ Set.Icc (CausalTradingFairSubmarkets.threshold c) 1, CausalTradingFairSubmarkets.curve c R = CausalTradingFairSubmarkets.hindsightLevel c) ∧ |CausalTradingFairSubmarkets.curve (3 / 4) (1 / 3) - 0.39316| < 1e-5 ∧ ∀ (P : (T : ℕ) → PMF (CausalTradingFairSubmarkets.Path 3 T)), (∀ (T : ℕ), CausalTradingFairSubmarkets.IsFair (CausalTradingFairSubmarkets.allSets 3 2) (P T)) → Filter.Tendsto (fun (T : ℕ) => CausalTradingFairSubmarkets.expect (P T) (CausalTradingFairSubmarkets.maxProfit fun (x : Fin 3) => 3 / 4) / (3 * (↑T : ℝ))) Filter.atTop (nhds (5 / 12))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalTradingFairSubmarkets.hindsight_gap",
+      "statement": "∀ {n : ℕ} (c : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ c i) → ∀ (K : Finset (Finset (Fin n))), CausalTradingFairSubmarkets.IsCover K → Filter.Tendsto (fun (T : ℕ) => sInf {v : ℝ | ∃ (P : PMF (CausalTradingFairSubmarkets.Path n T)) (h : CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ), CausalTradingFairSubmarkets.IsFair K P ∧ CausalTradingFairSubmarkets.IsTrader h ∧ v = CausalTradingFairSubmarkets.regret c P h / ↑T}) Filter.atTop (nhds (∑ i : Fin n, CausalTradingFairSubmarkets.hindsightLevel (c i) - CausalTradingFairSubmarkets.optimum c K)) ∧ 0 ≤ ∑ i : Fin n, CausalTradingFairSubmarkets.hindsightLevel (c i) - CausalTradingFairSubmarkets.optimum c K ∧ (∑ i : Fin n, CausalTradingFairSubmarkets.hindsightLevel (c i) - CausalTradingFairSubmarkets.optimum c K = 0 ↔ ∑ i : Fin n, CausalTradingFairSubmarkets.threshold (c i) ≤ ↑n - ↑(CausalTradingFairSubmarkets.maxSize K))",
+      "statement_sha256": "d576dbb8ee3f5d236a396b3cb5cae9a01bf0256f5eec913d3ab821c099f5939b",
+      "statement_typed": "∀ {n : ℕ} (c : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ c i) → ∀ (K : Finset (Finset (Fin n))), CausalTradingFairSubmarkets.IsCover K → Filter.Tendsto (fun (T : ℕ) => sInf {v : ℝ | ∃ (P : PMF (CausalTradingFairSubmarkets.Path n T)) (h : CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ), CausalTradingFairSubmarkets.IsFair K P ∧ CausalTradingFairSubmarkets.IsTrader h ∧ v = CausalTradingFairSubmarkets.regret c P h / (↑T : ℝ)}) Filter.atTop (nhds (∑ i : Fin n, CausalTradingFairSubmarkets.hindsightLevel (c i) - CausalTradingFairSubmarkets.optimum c K)) ∧ 0 ≤ ∑ i : Fin n, CausalTradingFairSubmarkets.hindsightLevel (c i) - CausalTradingFairSubmarkets.optimum c K ∧ (∑ i : Fin n, CausalTradingFairSubmarkets.hindsightLevel (c i) - CausalTradingFairSubmarkets.optimum c K = 0 ↔ ∑ i : Fin n, CausalTradingFairSubmarkets.threshold (c i) ≤ (↑n : ℝ) - (↑(CausalTradingFairSubmarkets.maxSize K) : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalTradingFairSubmarkets.hindsight_level",
+      "statement": "∀ {n : ℕ} (c : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ c i) → ∀ (K : Finset (Finset (Fin n))), CausalTradingFairSubmarkets.IsCover K → (∀ (T : ℕ) (x : CausalTradingFairSubmarkets.Path n T), IsGreatest {v : ℝ | ∃ (g : Fin n → Fin T → ℝ), CausalTradingFairSubmarkets.IsPosition g ∧ v = CausalTradingFairSubmarkets.profit c g x} (CausalTradingFairSubmarkets.maxProfit c x)) ∧ ∃ (A : ℕ → ℝ), (∀ (T : ℕ) (P : PMF (CausalTradingFairSubmarkets.Path n T)), CausalTradingFairSubmarkets.IsFair K P → CausalTradingFairSubmarkets.expect P (CausalTradingFairSubmarkets.maxProfit c) = A T) ∧ Filter.Tendsto (fun (T : ℕ) => A T / ↑T) Filter.atTop (nhds (∑ i : Fin n, CausalTradingFairSubmarkets.hindsightLevel (c i)))",
+      "statement_sha256": "fee07847bb75a7da3a8a54eeda026c793efd7844bb0a61d8ab8a312f82f77931",
+      "statement_typed": "∀ {n : ℕ} (c : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ c i) → ∀ (K : Finset (Finset (Fin n))), CausalTradingFairSubmarkets.IsCover K → (∀ (T : ℕ) (x : CausalTradingFairSubmarkets.Path n T), IsGreatest {v : ℝ | ∃ (g : Fin n → Fin T → ℝ), CausalTradingFairSubmarkets.IsPosition g ∧ v = CausalTradingFairSubmarkets.profit c g x} (CausalTradingFairSubmarkets.maxProfit c x)) ∧ ∃ (A : ℕ → ℝ), (∀ (T : ℕ) (P : PMF (CausalTradingFairSubmarkets.Path n T)), CausalTradingFairSubmarkets.IsFair K P → CausalTradingFairSubmarkets.expect P (CausalTradingFairSubmarkets.maxProfit c) = A T) ∧ Filter.Tendsto (fun (T : ℕ) => A T / (↑T : ℝ)) Filter.atTop (nhds (∑ i : Fin n, CausalTradingFairSubmarkets.hindsightLevel (c i)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalTradingFairSubmarkets.least_dependence",
+      "statement": "∀ {n : ℕ} (c : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ c i) → ∀ (K : Finset (Finset (Fin n))), CausalTradingFairSubmarkets.IsCover K → ∑ i : Fin n, CausalTradingFairSubmarkets.hindsightLevel (c i) - CausalTradingFairSubmarkets.optimum c K = 0 → IsLeast {L : ℝ | ∃ (P : (T : ℕ) → PMF (CausalTradingFairSubmarkets.Path n T)) (h : (T : ℕ) → CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ), (∀ (T : ℕ), CausalTradingFairSubmarkets.IsFair K (P T)) ∧ (∀ (T : ℕ), CausalTradingFairSubmarkets.IsTrader (h T)) ∧ ((fun (T : ℕ) => CausalTradingFairSubmarkets.regret c (P T) (h T)) =o[Filter.atTop] fun (T : ℕ) => ↑T) ∧ L = Filter.limsup (fun (T : ℕ) => CausalTradingFairSubmarkets.deficit (P T) / ↑T) Filter.atTop} (∑ i : Fin n, CausalTradingFairSubmarkets.threshold (c i))",
+      "statement_sha256": "145f49fb5007136f3bb508d8ca343e5a6c9eaa05a7e076a2c1790adb2f34ed64",
+      "statement_typed": "∀ {n : ℕ} (c : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ c i) → ∀ (K : Finset (Finset (Fin n))), CausalTradingFairSubmarkets.IsCover K → ∑ i : Fin n, CausalTradingFairSubmarkets.hindsightLevel (c i) - CausalTradingFairSubmarkets.optimum c K = 0 → IsLeast {L : ℝ | ∃ (P : (T : ℕ) → PMF (CausalTradingFairSubmarkets.Path n T)) (h : (T : ℕ) → CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ), (∀ (T : ℕ), CausalTradingFairSubmarkets.IsFair K (P T)) ∧ (∀ (T : ℕ), CausalTradingFairSubmarkets.IsTrader (h T)) ∧ ((fun (T : ℕ) => CausalTradingFairSubmarkets.regret c (P T) (h T)) =o[Filter.atTop] fun (T : ℕ) => (↑T : ℝ)) ∧ L = Filter.limsup (fun (T : ℕ) => CausalTradingFairSubmarkets.deficit (P T) / (↑T : ℝ)) Filter.atTop} (∑ i : Fin n, CausalTradingFairSubmarkets.threshold (c i))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalTradingFairSubmarkets.maxDepth_breakpoints",
+      "statement": "∀ (c : ℝ), 0 < c → ∃ (b : ℕ → ℝ), (∀ (j : ℕ), CausalTradingFairSubmarkets.baseDepth c + 1 ≤ j → 0 < b j ∧ Real.sinh (b j * (↑j - 2 * c)) = ↑j * Real.sinh (b j) ∧ ∀ (β : ℝ), 0 < β → Real.sinh (β * (↑j - 2 * c)) = ↑j * Real.sinh β → β = b j) ∧ StrictAntiOn b (Set.Ici (CausalTradingFairSubmarkets.baseDepth c + 1)) ∧ Filter.Tendsto b Filter.atTop (nhds 0) ∧ (∀ (β : ℝ), b (CausalTradingFairSubmarkets.baseDepth c + 1) < β → CausalTradingFairSubmarkets.maxDepth c β = CausalTradingFairSubmarkets.baseDepth c) ∧ (∀ (j : ℕ), CausalTradingFairSubmarkets.baseDepth c + 1 ≤ j → ∀ β ∈ Set.Ioc (b (j + 1)) (b j), CausalTradingFairSubmarkets.maxDepth c β = j) ∧ ∀ (j : ℕ), CausalTradingFairSubmarkets.baseDepth c ≤ j → ∃ (β : ℝ), 0 < β ∧ CausalTradingFairSubmarkets.maxDepth c β = j",
+      "statement_sha256": "44e826ef917a0e1bd4c75f94ca4f3709ef858b83aeaae78e956dc41e1fd2b8db",
+      "statement_typed": "∀ (c : ℝ), 0 < c → ∃ (b : ℕ → ℝ), (∀ (j : ℕ), CausalTradingFairSubmarkets.baseDepth c + 1 ≤ j → 0 < b j ∧ Real.sinh (b j * ((↑j : ℝ) - 2 * c)) = (↑j : ℝ) * Real.sinh (b j) ∧ ∀ (β : ℝ), 0 < β → Real.sinh (β * ((↑j : ℝ) - 2 * c)) = (↑j : ℝ) * Real.sinh β → β = b j) ∧ StrictAntiOn b (Set.Ici (CausalTradingFairSubmarkets.baseDepth c + 1)) ∧ Filter.Tendsto b Filter.atTop (nhds 0) ∧ (∀ (β : ℝ), b (CausalTradingFairSubmarkets.baseDepth c + 1) < β → CausalTradingFairSubmarkets.maxDepth c β = CausalTradingFairSubmarkets.baseDepth c) ∧ (∀ (j : ℕ), CausalTradingFairSubmarkets.baseDepth c + 1 ≤ j → ∀ β ∈ Set.Ioc (b (j + 1)) (b j), CausalTradingFairSubmarkets.maxDepth c β = j) ∧ ∀ (j : ℕ), CausalTradingFairSubmarkets.baseDepth c ≤ j → ∃ (β : ℝ), 0 < β ∧ CausalTradingFairSubmarkets.maxDepth c β = j"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalTradingFairSubmarkets.maxDepth_spec",
+      "statement": "∀ (c β : ℝ), 0 ≤ c → 0 < β → IsGreatest {M : ℕ | Real.sinh (β * (↑M - 2 * c)) ≤ ↑M * Real.sinh β} (CausalTradingFairSubmarkets.maxDepth c β) ∧ CausalTradingFairSubmarkets.baseDepth c ≤ CausalTradingFairSubmarkets.maxDepth c β ∧ CausalTradingFairSubmarkets.logRatio c (CausalTradingFairSubmarkets.maxDepth c β) β ≤ 0 ∧ 0 < CausalTradingFairSubmarkets.logRatio c (CausalTradingFairSubmarkets.maxDepth c β + 1) β",
+      "statement_sha256": "33b56ad8717cef162bf9b5a08ccac7cd11333298d4445802ed215d71067561f6",
+      "statement_typed": "∀ (c β : ℝ), 0 ≤ c → 0 < β → IsGreatest {M : ℕ | Real.sinh (β * ((↑M : ℝ) - 2 * c)) ≤ (↑M : ℝ) * Real.sinh β} (CausalTradingFairSubmarkets.maxDepth c β) ∧ CausalTradingFairSubmarkets.baseDepth c ≤ CausalTradingFairSubmarkets.maxDepth c β ∧ CausalTradingFairSubmarkets.logRatio c (CausalTradingFairSubmarkets.maxDepth c β) β ≤ 0 ∧ 0 < CausalTradingFairSubmarkets.logRatio c (CausalTradingFairSubmarkets.maxDepth c β + 1) β"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalTradingFairSubmarkets.profit_bound",
+      "statement": "∀ {n T : ℕ}, 1 ≤ T → ∀ (c : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ c i) → ∀ (P : PMF (CausalTradingFairSubmarkets.Path n T)), CausalTradingFairSubmarkets.RowsUniform P → ∀ (h : CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ), CausalTradingFairSubmarkets.IsTrader h → ∃ (R : Fin n → ℝ), (∀ (i : Fin n), R i ∈ Set.Icc 0 1) ∧ ∑ i : Fin n, R i ≤ CausalTradingFairSubmarkets.deficit P / ↑T ∧ ∀ (i : Fin n), (CausalTradingFairSubmarkets.expect P fun (x : CausalTradingFairSubmarkets.Path n T) => CausalTradingFairSubmarkets.stockProfit (c i) (h x i) (x i)) ≤ ↑T * CausalTradingFairSubmarkets.curve (c i) (R i)",
+      "statement_sha256": "b3ab7b39056d2701bbf769c630c52f0282e8655439641f079584f41695e61985",
+      "statement_typed": "∀ {n T : ℕ}, 1 ≤ T → ∀ (c : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ c i) → ∀ (P : PMF (CausalTradingFairSubmarkets.Path n T)), CausalTradingFairSubmarkets.RowsUniform P → ∀ (h : CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ), CausalTradingFairSubmarkets.IsTrader h → ∃ (R : Fin n → ℝ), (∀ (i : Fin n), R i ∈ Set.Icc 0 1) ∧ ∑ i : Fin n, R i ≤ CausalTradingFairSubmarkets.deficit P / (↑T : ℝ) ∧ ∀ (i : Fin n), (CausalTradingFairSubmarkets.expect P fun (x : CausalTradingFairSubmarkets.Path n T) => CausalTradingFairSubmarkets.stockProfit (c i) (h x i) (x i)) ≤ (↑T : ℝ) * CausalTradingFairSubmarkets.curve (c i) (R i)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalTradingFairSubmarkets.profit_bound_equal_costs",
+      "statement": "∀ {n T : ℕ}, 1 ≤ n → 1 ≤ T → ∀ (c : ℝ), 0 ≤ c → ∀ (P : PMF (CausalTradingFairSubmarkets.Path n T)), CausalTradingFairSubmarkets.RowsUniform P → ∀ (h : CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ), CausalTradingFairSubmarkets.IsTrader h → (CausalTradingFairSubmarkets.expect P fun (x : CausalTradingFairSubmarkets.Path n T) => CausalTradingFairSubmarkets.profit (fun (x : Fin n) => c) (h x) x) ≤ ↑n * ↑T * CausalTradingFairSubmarkets.curve c (CausalTradingFairSubmarkets.deficit P / (↑n * ↑T))",
+      "statement_sha256": "95359fdf9fa01347486734ae3b1cfd341c93c47b65136a557109d6b25d7fcb75",
+      "statement_typed": "∀ {n T : ℕ}, 1 ≤ n → 1 ≤ T → ∀ (c : ℝ), 0 ≤ c → ∀ (P : PMF (CausalTradingFairSubmarkets.Path n T)), CausalTradingFairSubmarkets.RowsUniform P → ∀ (h : CausalTradingFairSubmarkets.Path n T → Fin n → Fin T → ℝ), CausalTradingFairSubmarkets.IsTrader h → (CausalTradingFairSubmarkets.expect P fun (x : CausalTradingFairSubmarkets.Path n T) => CausalTradingFairSubmarkets.profit (fun (x : Fin n) => c) (h x) x) ≤ (↑n : ℝ) * (↑T : ℝ) * CausalTradingFairSubmarkets.curve c (CausalTradingFairSubmarkets.deficit P / ((↑n : ℝ) * (↑T : ℝ)))"
+    },
+    {
+      "name": "CausalTradingFairSubmarkets.psi_zero_cost",
+      "statement": "∀ (β : ℝ), 0 < β → CausalTradingFairSubmarkets.maxDepth 0 β = 1 ∧ CausalTradingFairSubmarkets.psi 0 β = Real.log (Real.cosh β)",
+      "statement_sha256": "65befb047e028040f5621a38a7c509869d3f60c50fa11ac17007da1831fedfd6"
+    },
+    {
+      "name": "CausalTradingFairSubmarkets.sample_values",
+      "statement": "CausalTradingFairSubmarkets.curve 0 (1 / 2) ∈ Set.Ico 0.77994 0.77995 ∧ (CausalTradingFairSubmarkets.curve (1 / 4) (1 / 2) ∈ Set.Ico 0.61164 0.61165 ∧ CausalTradingFairSubmarkets.hindsightLevel (1 / 4) = 3 / 4) ∧ (CausalTradingFairSubmarkets.curve (1 / 2) (1 / 3) ∈ Set.Ico 0.45794 0.45795 ∧ CausalTradingFairSubmarkets.hindsightLevel (1 / 2) = 1 / 2) ∧ CausalTradingFairSubmarkets.curve (3 / 4) (1 / 3) ∈ Set.Ico 0.39316 0.39317 ∧ CausalTradingFairSubmarkets.hindsightLevel (3 / 4) = 5 / 12",
+      "statement_sha256": "f3ba8fd6f3501b2f694a93210887036a5cac050f3678dcf4b523ca29e1642493"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalTradingFairSubmarkets.three_stock_example",
+      "statement": "(∀ (T : ℕ), 1 ≤ T → ∀ (P : PMF (CausalTradingFairSubmarkets.Path 3 T)) (h : CausalTradingFairSubmarkets.Path 3 T → Fin 3 → Fin T → ℝ), CausalTradingFairSubmarkets.IsFair (CausalTradingFairSubmarkets.allSets 3 2) P → CausalTradingFairSubmarkets.IsTrader h → (CausalTradingFairSubmarkets.expect P fun (x : CausalTradingFairSubmarkets.Path 3 T) => CausalTradingFairSubmarkets.profit (fun (x : Fin 3) => 3 / 4) (h x) x) / (3 * ↑T) ≤ 0.39317) ∧ (∀ᶠ (T : ℕ) in Filter.atTop, ∃ (P : PMF (CausalTradingFairSubmarkets.Path 3 T)) (h : CausalTradingFairSubmarkets.Path 3 T → Fin 3 → Fin T → ℝ), CausalTradingFairSubmarkets.IsFair (CausalTradingFairSubmarkets.allSets 3 2) P ∧ CausalTradingFairSubmarkets.IsTrader h ∧ 0.39316 < (CausalTradingFairSubmarkets.expect P fun (x : CausalTradingFairSubmarkets.Path 3 T) => CausalTradingFairSubmarkets.profit (fun (x : Fin 3) => 3 / 4) (h x) x) / (3 * ↑T)) ∧ ∀ (P : (T : ℕ) → PMF (CausalTradingFairSubmarkets.Path 3 T)), (∀ (T : ℕ), CausalTradingFairSubmarkets.IsFair (CausalTradingFairSubmarkets.allSets 3 2) (P T)) → Filter.Tendsto (fun (T : ℕ) => CausalTradingFairSubmarkets.expect (P T) (CausalTradingFairSubmarkets.maxProfit fun (x : Fin 3) => 3 / 4) / (3 * ↑T)) Filter.atTop (nhds (5 / 12))",
+      "statement_sha256": "7fcca856d0d8b276504ef6d333393c7e829ab67d0702a977a277bf0ca5622280",
+      "statement_typed": "(∀ (T : ℕ), 1 ≤ T → ∀ (P : PMF (CausalTradingFairSubmarkets.Path 3 T)) (h : CausalTradingFairSubmarkets.Path 3 T → Fin 3 → Fin T → ℝ), CausalTradingFairSubmarkets.IsFair (CausalTradingFairSubmarkets.allSets 3 2) P → CausalTradingFairSubmarkets.IsTrader h → (CausalTradingFairSubmarkets.expect P fun (x : CausalTradingFairSubmarkets.Path 3 T) => CausalTradingFairSubmarkets.profit (fun (x : Fin 3) => 3 / 4) (h x) x) / (3 * (↑T : ℝ)) ≤ 0.39317) ∧ (∀ᶠ (T : ℕ) in Filter.atTop, ∃ (P : PMF (CausalTradingFairSubmarkets.Path 3 T)) (h : CausalTradingFairSubmarkets.Path 3 T → Fin 3 → Fin T → ℝ), CausalTradingFairSubmarkets.IsFair (CausalTradingFairSubmarkets.allSets 3 2) P ∧ CausalTradingFairSubmarkets.IsTrader h ∧ 0.39316 < (CausalTradingFairSubmarkets.expect P fun (x : CausalTradingFairSubmarkets.Path 3 T) => CausalTradingFairSubmarkets.profit (fun (x : Fin 3) => 3 / 4) (h x) x) / (3 * (↑T : ℝ))) ∧ ∀ (P : (T : ℕ) → PMF (CausalTradingFairSubmarkets.Path 3 T)), (∀ (T : ℕ), CausalTradingFairSubmarkets.IsFair (CausalTradingFairSubmarkets.allSets 3 2) (P T)) → Filter.Tendsto (fun (T : ℕ) => CausalTradingFairSubmarkets.expect (P T) (CausalTradingFairSubmarkets.maxProfit fun (x : Fin 3) => 3 / 4) / (3 * (↑T : ℝ))) Filter.atTop (nhds (5 / 12))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalTradingFairSubmarkets.value_limit",
+      "statement": "∀ {n : ℕ} (c : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ c i) → ∀ (K : Finset (Finset (Fin n))), CausalTradingFairSubmarkets.IsCover K → IsGreatest (CausalTradingFairSubmarkets.budgetTotals c (↑n - ↑(CausalTradingFairSubmarkets.maxSize K))) (CausalTradingFairSubmarkets.optimum c K) ∧ (∀ (T : ℕ), 1 ≤ T → CausalTradingFairSubmarkets.value c K T ≤ ↑T * CausalTradingFairSubmarkets.optimum c K) ∧ Filter.Tendsto (fun (T : ℕ) => CausalTradingFairSubmarkets.value c K T / ↑T) Filter.atTop (nhds (CausalTradingFairSubmarkets.optimum c K))",
+      "statement_sha256": "937092a3dcba74ef419ad67bebdad4a44e47e2f4174b621d82fcad731763483d",
+      "statement_typed": "∀ {n : ℕ} (c : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ c i) → ∀ (K : Finset (Finset (Fin n))), CausalTradingFairSubmarkets.IsCover K → IsGreatest (CausalTradingFairSubmarkets.budgetTotals c ((↑n : ℝ) - (↑(CausalTradingFairSubmarkets.maxSize K) : ℝ))) (CausalTradingFairSubmarkets.optimum c K) ∧ (∀ (T : ℕ), 1 ≤ T → CausalTradingFairSubmarkets.value c K T ≤ (↑T : ℝ) * CausalTradingFairSubmarkets.optimum c K) ∧ Filter.Tendsto (fun (T : ℕ) => CausalTradingFairSubmarkets.value c K T / (↑T : ℝ)) Filter.atTop (nhds (CausalTradingFairSubmarkets.optimum c K))"
+    }
+  ]
+}

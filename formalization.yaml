@@ -1,0 +1,234 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The exact best profit from causal trading when every k of n stocks look like fair coins"
+  description: "There are n stocks whose ticks are 1 or -1, and in every group of k stocks the full histories look like independent fair coins. A trader sees only past ticks, holds between -1 and 1 in every stock, starts and ends flat, and pays a linear cost. For fixed 1 ≤ k ≤ n and a common cost c ≥ 0 for all stocks, the package proves the exact limit of the best expected profit per stock and tick over all such markets and all traders, together with a bound at every horizon T ≥ 1. The limit is an explicit concave function of 1 - k/n. Further theorems treat unequal costs and general families of fair groups, the shape of the curve, the gap to a trader who sees the future, and the least dependence that closes this gap. The proved library uses only the three standard axioms and assumes no cited result. https://mathdiscoveries.org/results/best-causal-profit-in-fair-submarkets"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.PR", "cs.IT", "q-fin.MF"]
+  msc2020: ["91G10", "94A34", "60C05"]
+
+sources:
+  - title: "The exact best profit from causal trading when every k of n stocks look like fair coins"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25701982"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25701982"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The original statement and written proof that the Lean work formalizes. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/best-causal-profit-in-fair-submarkets."
+  - title: "On the Feed-Forward Rate-Distortion Function for Stationary and Ergodic Sources"
+    authors: ["Yonglong Li", "Vincent Y. F. Tan"]
+    id: "https://doi.org/10.1109/ISIT45174.2021.9517875"
+    type: paper
+    location: "https://doi.org/10.1109/ISIT45174.2021.9517875"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Stationary ergodic test channels for feed-forward coding. The market here supplies its own strategy indices."
+  - title: "Trading Prophets: How to Trade Multiple Stocks Optimally"
+    authors: ["Surbhi Rajput", "Ashish Chiplunkar", "Rohit Vaish"]
+    id: "https://arxiv.org/abs/2504.12823"
+    type: paper
+    location: "https://arxiv.org/abs/2504.12823"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theorems 1.4 and 1.5 on trading several stocks whose prices are independent over time."
+  - title: "On an Upper Gain Bound for Strategies with Constant and Proportional Number of Assets Traded"
+    authors: ["Rafał Łochowski"]
+    id: "https://qme.sggw.edu.pl/article/download/3605/3232"
+    type: paper
+    location: "https://qme.sggw.edu.pl/article/download/3605/3232"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Equation (10): a pathwise bound on the gain by the truncated variation."
+  - title: "On Evaluating the Rate-Distortion Function of Sources with Feed-Forward and the Capacity of Channels with Feedback"
+    authors: ["Ramji Venkataramanan", "S. Sandeep Pradhan"]
+    id: "https://arxiv.org/abs/cs/0702009"
+    type: paper
+    location: "https://arxiv.org/abs/cs/0702009"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Theorem 1 restates the rate-distortion formula of the article listed next, for one source and an external code index. It implies upper bounds of the same form as those in profit_bound, profit_bound_equal_costs and value_limit, with one concave curve per stock, which are proved again in Lean with the explicit curve. It gives neither the explicit curve at positive cost nor, without a market that carries the code indices, the limit in value_limit."
+  - title: "Source Coding With Feed-Forward: Rate-Distortion Theorems and Error Exponents for a General Source"
+    authors: ["Ramji Venkataramanan", "S. Sandeep Pradhan"]
+    id: "https://doi.org/10.1109/TIT.2007.896887"
+    type: paper
+    location: "https://doi.org/10.1109/TIT.2007.896887"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "General theory of source coding when the decoder knows the past source samples. Its rate-distortion formula implies the upper bounds named in the entry before, which are proved again in Lean. The article was not opened; the formula is taken from its restatement as Theorem 1 of arXiv:cs/0702009."
+  - title: "On Computing the Feedback Capacity of Channels and the Feed-Forward Rate-Distortion Function of Sources"
+    authors: ["Ramji Venkataramanan", "S. Sandeep Pradhan"]
+    id: "https://doi.org/10.1109/TCOMM.2010.07.090115"
+    type: paper
+    location: "https://doi.org/10.1109/TCOMM.2010.07.090115"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Computation of feed-forward rate-distortion functions."
+  - title: "Computable Bounds for Rate Distortion with Feed-Forward for Stationary and Ergodic Sources"
+    authors: ["Iddo Naiss", "Haim Permuter"]
+    id: "https://arxiv.org/abs/1106.0895"
+    type: paper
+    location: "https://arxiv.org/abs/1106.0895"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theorems 1 to 3: computable achievable rates that converge to the feed-forward rate distortion."
+  - title: "Source Coding When the Side Information May Be Delayed"
+    authors: ["Osvaldo Simeone", "Haim H. Permuter"]
+    id: "https://arxiv.org/abs/1109.1293"
+    type: paper
+    location: "https://arxiv.org/abs/1109.1293"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Source coding with delayed observations."
+  - title: "On the Joint Entropy of d-Wise-Independent Variables"
+    authors: ["Dmytro Gavinsky", "Pavel Pudlák"]
+    id: "https://arxiv.org/abs/1503.08154"
+    type: paper
+    location: "https://arxiv.org/abs/1503.08154"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Entropy bounds for variables whose small groups are independent."
+  - title: "The Shannon information of filtrations and the additional logarithmic utility of insiders"
+    authors: ["Stefan Ankirchner", "Steffen Dereich", "Peter Imkeller"]
+    id: "https://arxiv.org/abs/math/0503013"
+    type: paper
+    location: "https://arxiv.org/abs/math/0503013"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Extra logarithmic utility from additional information."
+  - title: "Online Portfolio Selection with Adversarial Transaction Costs"
+    authors: ["William Brown", "Yikai Zhang"]
+    id: "https://willcb.com/assets/pdfs/portfolios_old.pdf"
+    type: paper
+    location: "https://willcb.com/assets/pdfs/portfolios_old.pdf"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Regret of online portfolios under transaction costs."
+  - title: "From statistical risk to trading regret under transaction costs"
+    authors: ["Kiseop Lee"]
+    id: "https://arxiv.org/abs/2612.17402"
+    type: paper
+    location: "https://arxiv.org/abs/2612.17402"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Trading regret between a trader who knows the model parameter and one who estimates it."
+  - title: "Exact Ground-State Energies of the Random-Field Ising Chain and Ladder"
+    authors: ["Toshiyuki Hamasaki", "Hidetoshi Nishimori"]
+    id: "https://arxiv.org/abs/cond-mat/0403038"
+    type: paper
+    location: "https://arxiv.org/abs/cond-mat/0403038"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Equations (36) and (37) give a ground-state energy in which the hindsight level for one stock is implicit, with field magnitude 1, coupling equal to the cost and equal sign probabilities. This level is proved again in Lean in hindsight_level, which adds the levels of all stocks. How much past information attains it is not treated there."
+  - title: "Random walks with k-wise independent increments"
+    authors: ["Itai Benjamini", "Gady Kozma", "Dan Romik"]
+    id: "https://arxiv.org/abs/math/0405601"
+    type: paper
+    location: "https://arxiv.org/abs/math/0405601"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Random walks whose steps are independent only in small groups."
+  - title: "On free lunches in random walk markets with short-sale constraints and small transaction costs, and weak convergence to Gaussian continuous-time processes"
+    authors: ["Nils Chr. Framstad"]
+    id: "https://arxiv.org/abs/1206.5756"
+    type: paper
+    location: "https://arxiv.org/abs/1206.5756"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Arbitrage with one risky asset under small transaction costs."
+  - title: "Some applications of first-passage ideas to finance"
+    authors: ["Rémy Chicheportiche", "Jean-Philippe Bouchaud"]
+    id: "https://arxiv.org/abs/1306.3110"
+    type: paper
+    location: "https://arxiv.org/abs/1306.3110"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Trading with a given predictor that must reach a threshold."
+  - title: "Switching Portfolios"
+    authors: ["Yoram Singer"]
+    id: "https://arxiv.org/abs/1301.7413"
+    type: paper
+    location: "https://arxiv.org/abs/1301.7413"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "A portfolio selection algorithm that tracks a changing market."
+  - title: "Dynamic Strategy Selection"
+    authors: ["Francesco Cordoni", "Alessio Sancetta", "Yuqian Zhao"]
+    id: "https://arxiv.org/abs/2307.04754"
+    type: paper
+    location: "https://arxiv.org/abs/2307.04754"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Estimated policies for switching between trading strategies."
+
+related_formalizations: []
+
+status:
+  scope: "All 15 theorems stated in Challenge.lean and listed in comparator.json are proved in the library, with zero sorry, zero native_decide and only the three standard axioms. They cover every claim of the written statement. No cited result is assumed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Lean 4 with Mathlib. Verify.lean prints the axioms of every public theorem of the library."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "AI systems carried out discovery, proof drafting and formalization."
+  spend_usd: "not tracked"
+  notes: "The human author selected the scope, operated the workflow and curated the package. AI systems drafted the written proof and formalized it in Lean. No human mathematician has yet refereed the proof. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "Challenge.lean states the 15 theorems with placeholder proofs, and the library proves the same statements. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "CausalTradingFairSubmarkets"
+  theorems:
+    - name: "fair_submarkets_synthesis"
+      informal: "Let 1 ≤ k ≤ n and let every stock have the same cost c ≥ 0. The value over all k-fair laws and all traders is at most n T W_c(1 - k/n) at every horizon T ≥ 1, and the value per stock and tick tends to W_c(1 - k/n) as T → ∞. The curve W_c is concave on [0, 1], W_c(0) = 0, and W_c(R) = w_c for r_c ≤ R ≤ 1. For 3 stocks with every pair fair and cost 3/4, the limit W_{3/4}(1/3) differs from 0.39316 by less than 10^(-5), and the expected hindsight profit per stock and tick tends to 5/12 under every sequence of such laws."
+    - name: "maxDepth_spec"
+      informal: "For c ≥ 0 and β > 0 there is a largest natural number M with sinh(β(M - 2c)) ≤ M sinh β, namely M_c(β). It is at least m = ⌊2c⌋ + 1, and S_M(β) ≤ 0 < S_{M+1}(β)."
+    - name: "psi_zero_cost"
+      informal: "For every β > 0, M_0(β) = 1 and ψ_0(β) = log cosh β."
+    - name: "profit_bound"
+      informal: "Let T ≥ 1, let the costs c_i be nonnegative, and let every row of the law P be uniform. For every trader there are numbers R_i in [0, 1] with sum at most D/T, where D is the entropy deficit of P, such that the expected profit in each stock i is at most T W_{c_i}(R_i)."
+    - name: "profit_bound_equal_costs"
+      informal: "Let n ≥ 1, T ≥ 1 and c ≥ 0, let every stock have cost c, and let every row of the law P be uniform. The expected total profit of every trader is at most n T W_c(D/(nT)), where D is the entropy deficit of P."
+    - name: "value_limit"
+      informal: "Let the costs be nonnegative and let K be a family of nonempty sets that covers all stocks. Let V* be the largest total ∑ W_{c_i}(R_i) over R_i in [0, 1] with sum at most n - κ, where κ is the size of the largest member of K. This maximum is attained, the value over all K-fair laws and all traders is at most T V* at every horizon T ≥ 1, and the value divided by T tends to V* as T → ∞."
+    - name: "curve_shape"
+      informal: "For c ≥ 0 the function ψ_c is convex and continuously differentiable on (0, ∞), and 0 < r_c ≤ 1. The curve W_c is concave and continuous on [0, 1], W_c(0) = 0, W_c is strictly increasing on [0, r_c], and W_c = w_c on [r_c, 1]."
+    - name: "curve_parametric"
+      informal: "For c ≥ 0 and 0 < R < r_c there is β > 0 with R log 2 = β ψ_c'(β) - ψ_c(β), and W_c(R) = ψ_c'(β) for every such β."
+    - name: "maxDepth_breakpoints"
+      informal: "Let c > 0 and m = ⌊2c⌋ + 1. For every integer j ≥ m + 1 the equation sinh(β(j - 2c)) = j sinh β has exactly one root β_j > 0. The roots strictly decrease in j and tend to 0. M_c(β) = m for β > β_{m+1}, and M_c(β) = j for β_{j+1} < β ≤ β_j with j ≥ m + 1. Every integer from m on is a value of M_c."
+    - name: "curve_small_information"
+      informal: "For every fixed c ≥ 0, W_c(R) = √(2 R log 2) + O(R^(5/6)) as R → 0 with R > 0. The constant in the error may depend on c."
+    - name: "hindsight_level"
+      informal: "Let the costs be nonnegative and let K be a family of nonempty sets that covers all stocks. The hindsight profit is a maximum over position paths. Its expectation is the same number A(T) under all K-fair laws with horizon T, and A(T)/T tends to ∑ w_{c_i}."
+    - name: "hindsight_gap"
+      informal: "Let the costs be nonnegative and let K be a family of nonempty sets that covers all stocks. The infimum of G_T/T over all K-fair laws and all traders, where G_T is the expected hindsight profit minus the expected profit of the trader, tends to ∑ w_{c_i} - V*. This limit is nonnegative, and it is 0 if and only if ∑ r_{c_i} ≤ n - κ, where κ is the size of the largest member of K."
+    - name: "least_dependence"
+      informal: "Let the costs be nonnegative, let K be a family of nonempty sets that covers all stocks, and suppose ∑ w_{c_i} - V* = 0. Among all sequences of K-fair laws and traders, one for each horizon T, with G_T = o(T), the smallest value of limsup D_T/T is ∑ r_{c_i}, where D_T is the entropy deficit of the law. It is attained."
+    - name: "sample_values"
+      informal: "W_0(1/2) lies in [0.77994, 0.77995), W_{1/4}(1/2) in [0.61164, 0.61165), W_{1/2}(1/3) in [0.45794, 0.45795) and W_{3/4}(1/3) in [0.39316, 0.39317). The hindsight levels are w_{1/4} = 3/4, w_{1/2} = 1/2 and w_{3/4} = 5/12."
+    - name: "three_stock_example"
+      informal: "Three stocks, every pair fair, cost 3/4. At every horizon T ≥ 1 no trader averages more than 0.39317 per stock and tick under any such law. At all large horizons some such law and some trader average more than 0.39316. The expected hindsight profit per stock and tick tends to 5/12 under every sequence of such laws."

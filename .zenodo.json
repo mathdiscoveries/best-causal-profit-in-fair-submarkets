@@ -1,0 +1,125 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "The exact best profit from causal trading when every k of n stocks look like fair coins",
+  "description": "There are n stocks whose ticks are 1 or -1, and in every group of k stocks the full histories look like independent fair coins. A trader sees only past ticks, holds between -1 and 1 in every stock, starts and ends flat, and pays a linear cost. For fixed 1 ≤ k ≤ n and a common cost c ≥ 0 for all stocks, the package proves the exact limit of the best expected profit per stock and tick over all such markets and all traders, together with a bound at every horizon T ≥ 1. The limit is an explicit concave function of 1 - k/n. Further theorems treat unequal costs and general families of fair groups, the shape of the curve, the gap to a trader who sees the future, and the least dependence that closes this gap. The proved library uses only the three standard axioms and assumes no cited result. The human author defined the problem scope, operated the automated workflow and curated the release. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/best-causal-profit-in-fair-submarkets",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "probability theory",
+    "information theory",
+    "mathematical finance"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25701982",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/best-causal-profit-in-fair-submarkets",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2504.12823",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://qme.sggw.edu.pl/article/download/3605/3232",
+      "relation": "references",
+      "resource_type": "publication-other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/cs/0702009",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1109/TIT.2007.896887",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1109/TCOMM.2010.07.090115",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1106.0895",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1109.1293",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1503.08154",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/math/0503013",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://willcb.com/assets/pdfs/portfolios_old.pdf",
+      "relation": "references",
+      "resource_type": "publication-other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.17402",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/cond-mat/0403038",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/math/0405601",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1206.5756",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1306.3110",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1301.7413",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2307.04754",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1109/ISIT45174.2021.9517875",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    }
+  ],
+  "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
+}
