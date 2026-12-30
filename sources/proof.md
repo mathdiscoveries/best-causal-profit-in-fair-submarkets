@@ -4,7 +4,7 @@
 
 Notation is that of `target.md`. Entropies and mutual informations written I, J, and H_e are in nats; H is in bits. Constants C, C', ... depend only on beta and c (never on T).
 
-**Plan.** One stock is handled by a single family of positive functions F (Section 2). It gives an upper bound for every trader (Section 3) and, at the same time, the transition probabilities of an explicit optimal market (Section 4). Convex duality joins the two (Section 5). Sections 6 and 7 pass to n stocks. Sections 8 to 10 prove parts C and D.
+**Plan.** One stock is handled by a single family of positive functions F (Section 2). It gives an upper bound for every trader (Section 3) and, at the same time, the transition probabilities of an explicit optimal market (Section 4). Convex duality joins the two (Section 5). Sections 6 and 7 pass to n stocks. Sections 8 to 10 prove parts C and D. Section 12 proves the sample values and the three-stock example.
 
 ## 1. The integer M and an algebraic identity
 
@@ -124,11 +124,17 @@ These are legitimate: p_U >= nu, because by Claim 2 a weighted mean of e^{beta}k
 
   I(sigma;x) = sum_t ( ln 2 - H_e(x_t | sigma,x_1,...,x_{t-1}) ) = E sum_t ln( 2 q(y_t | o_t,d_t) ).
 
-*Computation.* Trades happen only at depth 0 from relative position +1 to -1, and F_-(0) = e^{2 beta c} F_+(0) by Lemma 3(a). So in the computation of Lemma 4, Step 1, every inequality is an equality, and
+*Computation.* Use the notation of Lemma 4, Step 1, with L in place of T: a_t = sigma_t(x_1,...,x_{t-1}) is the position held at tick t, o_t the relative position, d_t the depth before tick t, y_t the relative tick and phi_t = ln F_{o_t}(d_t). Put lambda_t = ln kappa_U or ln kappa_D if tick t ends a cycle with label U or D, and lambda_t = 0 otherwise. Let Phi be the value of ln F for the position a_L in the state after tick L (with the depth reset if this tick ends a cycle). The profit Pi(sigma,x) closes the position after tick L, so a switch that the process would make at that time is not carried out and does not enter Phi. For t < L a switch happens only at depth 0 and from relative position +1 to -1. Since F_-(0) = e^{2 beta c} F_+(0) by Lemma 3(a), it raises ln F by exactly 2 beta c. So the switching inequality of Lemma 4, Step 1, is an equality here: for t < L,
 
-  sum_t ln(2 q(y_t | o_t,d_t)) = beta ( Pi(sigma,x) + 2c ) + N_U ln kappa_U + N_D ln kappa_D + (difference of two values of ln F),
+  ln(2 q(y_t | o_t,d_t)) = beta a_t x_t + lambda_t + phi_{t+1} - phi_t - 2 beta c 1{a_{t+1} != a_t},
 
-up to one trade at time L that is not carried out. Take expectations and use Lemma 2 and (1.1). QED
+and ln(2 q(y_L | o_L,d_L)) = beta a_L x_L + lambda_L + Phi - phi_L. Sum over t and use Pi(sigma,x) = sum a_t x_t - 2c #{t < L : a_{t+1} != a_t} - 2c:
+
+  sum_t ln(2 q(y_t | o_t,d_t)) = beta ( Pi(sigma,x) + 2c ) + N_U ln kappa_U + N_D ln kappa_D + Phi - phi_1.  (4.1)
+
+This holds for every realization. The last difference depends on the realization and need not be constant. For example, let c = 1/2, beta = ln 16, L = 1 and x_1 = -1. Then M = 2, no cycle ends, and e^{Phi - phi_1} is 2080/257 for o_1 = +1 and 1025/8224 for o_1 = -1. But Phi and phi_1 are both among the finitely many numbers ln F_o(d), o = +-1, 0 <= d <= M-1, so |Phi - phi_1| <= C with C independent of L.
+
+Gibbs' inequality is an equality here as well, because q(. | o_t,d_t) is the conditional law of y_t given sigma and x_1,...,x_{t-1}; this is the formula for I(sigma;x) above. Take expectations in (4.1). As x is uniform, Lemma 2 and (1.1) give E N_U ln kappa_U + E N_D ln kappa_D = -L psi_c(beta) + O(1), with a bound that depends only on beta and c. So I(sigma;x) = beta E Pi(sigma,x) - L psi_c(beta) + O(1), which gives the claim. QED
 
 ## 5. Duality
 
@@ -267,4 +273,61 @@ By C1, sum_i W_{c_i}(R_i) = sum_i w_{c_i} iff R_i >= r_{c_i} for all i. Since r_
 
 The one-stock problem of Section 5 is a rate-distortion problem in which the decoder also sees the past source letters ("feed-forward"; general formulas are in Venkataramanan and Pradhan, arXiv:cs/0702009). The proof uses only Shannon's classical theorem for finite alphabets, in Section 7. The random-matrix step is a standard counting argument.
 
-The proof does not rely on computation. The external script tests finite instances: Lemma 3 and Claims 1 and 2 on a parameter grid; exact uniformity of the ticks and the identity of Lemma 5 for the explicit process by enumeration, and its convergence at long horizons; the bound of Lemma 4 against optimised random strategies for T <= 3; the breakpoints and (8.1); parts C1, C2, C4 numerically; part A, stock by stock and in total, on random two-stock markets with the best trader found by dynamic programming; the growth rate in Lemma 8; and exact fairness and entropy of small coded markets with unequal index lengths and a non-uniform family K.
+Sections 1 to 10 do not rely on computation. Section 12 uses the logarithms of fifteen integers to ten decimals; they can be recomputed by hand from the series given there, and the external script proves them, and the inequalities (12.2) that follow from them, in rational arithmetic.
+
+The other parts of the external script test finite instances and are not used in the proof. In exact rational arithmetic, for nine choices of c, e^{beta/4} and L <= 9, it enumerates all pairs of a tick path and a sequence of held positions that the process of Lemma 5 can produce. For each pair it tracks the profit with both end costs and no switch after tick L, the likelihood ratio, the labels and the two end values of F, and it tests (4.1) as an equality; it also tests that every tick path has total probability exactly 2^{-L}. In floating point it tests: Lemma 3 and Claims 1 and 2 on a parameter grid; the uniformity of the ticks on paths of 11 ticks, up to 1e-9; the expectation of (4.1) and the bound of Lemma 4 for the explicit process at horizons 3000 and 6000, and the growth rate psi_c(beta) of beta E Pi - I between them; the bound of Lemma 4 against optimised random strategies, with positions in {-1,0,+1} for T <= 3 and in {-1,+1} for T = 3, 4; the breakpoints and (8.1); parts C1, C2, C4; part A, stock by stock and in total, on random two-stock markets with the best trader found by dynamic programming; and the growth rate in Lemma 8. In these floating-point tests W_c is computed by a search over 0.002 <= beta <= 80, which up to rounding gives a number not below the infimum; so the test of part A is slightly weaker than part A. Finally it tests by enumeration in integer arithmetic the exact fairness and the entropy of small coded markets of two blocks with unequal index lengths and a non-uniform family K.
+
+## 12. The sample values
+
+**Lemma 9.** The values W_c(R) satisfy
+
+  0.77994 < W_0(1/2) < 0.77995, 0.61164 < W_{1/4}(1/2) < 0.61165,
+  0.45794 < W_{1/2}(1/3) < 0.45795, 0.39316 < W_{3/4}(1/3) < 0.39317.
+
+*Proof.* *Two slopes.* Let beta > 0 satisfy
+
+  beta psi_c'(beta) <= R ln 2 + psi_c(beta).  (12.1)
+
+Then psi_c'(beta) <= W_c(R) <= (R ln 2 + psi_c(beta))/beta. The upper bound is the definition of W_c. For the lower bound, psi_c is convex and differentiable by C1, so for every b > 0
+
+  R ln 2 + psi_c(b) >= R ln 2 + psi_c(beta) + psi_c'(beta)(b - beta) >= b psi_c'(beta),
+
+by (12.1). Divide by b and take the infimum over all b > 0.
+
+*Closed forms.* Let M_c(beta) = m; since M_c(beta) >= m, this holds iff sinh(beta(m+1-2c)) > (m+1) sinh(beta). Then psi_c = S_{m+1}/m - S_m/(m+1) near beta, as the condition is open. Write q = e^beta and Q = e^{2 beta}, and use sinh(2v) = 2 sinh(v) cosh(v) and sinh(3v) = sinh(v)(4 cosh^2(v) - 1).
+
+ - c = 0, m = 1: S_1 = 0, S_2 = ln cosh(beta). The condition is (Q+1)^2 > 4Q, and
+   psi = ln(Q+1) - (1/2) ln Q - ln 2, psi' = (Q-1)/(Q+1).
+ - c = 1/4, m = 1: S_1 = -ln(2C), S_2 = ln((4C^2-1)/(4C)) with C = cosh(beta/2). The condition is (q^2+q+1)^2 > 4q(q+1)^2, and
+   psi = ln(q^2+q+1) - (1/2) ln(q+1) - (3/4) ln q - ln 2, psi' = (q^2-1)/(q^2+q+1) - (q-1)/(4(q+1)).
+ - c = 1/2, m = 2: S_2 = -ln 2, S_3 = ln(2 cosh(beta)/3). The condition is (Q+1)^2 > 9Q, and
+   psi = (1/2) ln(Q+1) - (1/4) ln Q - (1/2) ln 3 + (1/3) ln 2, psi' = (Q-1)/(2(Q+1)).
+ - c = 3/4, m = 2: S_2 = -ln(4C), S_3 = ln((4C^2-1)/(6C)) with C = cosh(beta/2). The condition is (q^2+q+1)^2 > 9q(q+1)^2, and
+   psi = (1/2) ln(q^2+q+1) - (1/6) ln(q+1) - (5/12) ln q - (1/2) ln 3 + (1/3) ln 2, psi' = (q^2-1)/(2(q^2+q+1)) - (q-1)/(12(q+1)).
+
+Here 4C^2 - 1 = (q^2+q+1)/q and 2C = (q+1)/sqrt(q), and psi' is the derivative in beta, so that q and Q have derivatives q and 2Q.
+
+*The four points.* Choose beta by Q = 914/113, q = 989/193, Q = 205/9 and q = 221/14 in this order. The four conditions hold: in the order of the cases, the two sides, rounded, are 82.6 > 32.4, 1049 > 769, 565 > 205 and 70742 > 40030. The slope psi' is a rational number at each point, and R ln 2 + psi and beta are rational combinations of logarithms of integers, because q^2+q+1 = 1206247/193^2 for q = 989/193 and = 52131/14^2 for q = 221/14. The logarithms needed are, cut off after ten decimals (so that each true value lies in [entry, entry + 10^{-10})):
+
+  ln 2 = 0.6931471805..., ln 3 = 1.0986122886..., ln 14 = 2.6390573296...,
+  ln 113 = 4.7273878187..., ln 193 = 5.2626901889..., ln 205 = 5.3230099791...,
+  ln 214 = 5.3659760150..., ln 221 = 5.3981627015..., ln 235 = 5.4595855141...,
+  ln 914 = 6.8178305714..., ln 989 = 6.8966943316..., ln 1027 = 6.9343972099...,
+  ln 1182 = 7.0749631979..., ln 52131 = 10.8615150603..., ln 1206247 = 14.0030244445....
+
+They follow from ln N = k ln 2 + ln x with N = 2^k x, 1 <= x < 2, and ln x = 2 sum_{j>=0} z^{2j+1}/(2j+1), z = (x-1)/(x+1) in [0,1/3), where the terms from j = J on add up to at most 2 z^{2J+1}/((2J+1)(1-z^2)); for ln 2 itself take z = 1/3. With these intervals one finds
+
+  | c | R | psi_c'(beta) | R ln 2 + psi_c(beta) - beta psi_c'(beta) is at least | (R ln 2 + psi_c(beta))/beta is at most |
+  |---|---|---|---|---|
+  | 0 | 1/2 | 801/1027 = 0.779941577... | 0.000002815 | 0.779944272 |
+  | 1/4 | 1/2 | 872067551/1425783954 = 0.611640738... | 0.000007363 | 0.611645246 |
+  | 1/2 | 1/3 | 49/107 = 0.457943925... | 0.000004126 | 0.457946566 |
+  | 3/4 | 1/3 | 6422037/16334380 = 0.393160744... | 0.000004985 | 0.393162552 |
+
+(12.2)
+
+The fourth column is positive, so (12.1) holds, and the third and fifth columns bound W_c(R) from below and above. QED
+
+The hindsight levels are w_{1/4} = (2-1/2)/2 = 3/4 (m = 1), w_{1/2} = (4-1)/6 = 1/2 and w_{3/4} = (4-3/2)/6 = 5/12 (m = 2 in both).
+
+**Three stocks.** Let n = 3, k = 2 and c = 3/4, so that 1 - k/n = 1/3. By part B, E Pi(h,X)/(3T) <= V_T(3,2,3/4)/(3T) <= W_{3/4}(1/3) < 0.39317 for every T >= 1, every law with all pairs fair and every trader h. Also by part B, V_T(3,2,3/4)/(3T) tends to W_{3/4}(1/3) >= 6422037/16334380 > 0.39316. So for every sufficiently large T one has V_T(3,2,3/4) > 0.39316 * 3T, and as V_T is a supremum, some law with all pairs fair and some trader have expected profit strictly above 0.39316 * 3T. By part D, E[max_g Pi(g,X)] is the same for all laws with all pairs fair and, divided by 3T, tends to w_{3/4} = 5/12; so this limit holds along every sequence of such laws. QED
