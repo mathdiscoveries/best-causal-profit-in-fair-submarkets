@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "The exact best profit from causal trading when every k of n stocks look like fair coins"
+  name: "Best causal profit in fair submarkets"
   description: "There are n stocks whose ticks are 1 or -1, and in every group of k stocks the full histories look like independent fair coins. A trader sees only past ticks, holds between -1 and 1 in every stock, starts and ends flat, and pays a linear cost. For fixed 1 ≤ k ≤ n and a common cost c ≥ 0 for all stocks, the package proves the exact limit of the best expected profit per stock and tick over all such markets and all traders, together with a bound at every horizon T ≥ 1. The limit is an explicit concave function of 1 - k/n. Further theorems treat unequal costs and general families of fair groups, the shape of the curve, the gap to a trader who sees the future, and the least dependence that closes this gap. The proved library uses only the three standard axioms and assumes no cited result. https://mathdiscoveries.org/results/best-causal-profit-in-fair-submarkets"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["91G10", "94A34", "60C05"]
 
 sources:
-  - title: "Optimal causal profit under fair submarkets and linear trading costs"
+  - title: "Best causal profit in fair submarkets"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25701982"

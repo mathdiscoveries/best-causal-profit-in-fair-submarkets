@@ -1,4 +1,4 @@
-# The exact best profit from causal trading when every k of n stocks look like fair coins (Lean 4)
+# Best causal profit in fair submarkets (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
